@@ -1,0 +1,6 @@
+{
+  "method": "logreg",
+  "norm": true,
+  "char": true,
+  "threshold": 0.16
+}
