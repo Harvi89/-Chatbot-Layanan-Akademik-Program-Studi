@@ -6,7 +6,7 @@
   <title>Asisten Layanan Akademik · S1 Informatika</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -41,10 +41,11 @@
         <label for="input" class="sr-only">Tulis pertanyaan</label>
         <textarea id="input" rows="1" placeholder="Tulis pertanyaan, misalnya: krs saya belum disetujui" maxlength="500"></textarea>
         <span id="hitung" class="count" aria-hidden="true"></span>
-        <button type="submit" id="kirim">Kirim</button>
+        <button type="submit" id="kirim" aria-label="Kirim pesan"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
       </form>
     </main>
   </div>
+  <script src="{{ url_for('static', filename='topik.js') }}"></script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
