@@ -11,6 +11,11 @@ KAMUS_SINGKATAN = {
     "sks": "satuan kredit semester",
     "matkul": "mata kuliah",
     "mk": "mata kuliah",
+    "jdwl": "jadwal",
+    "byr": "bayar",
+    "bsw": "beasiswa",
+    "dmn": "dimana",
+    "liat": "lihat",
     "blm": "belum",
     "udh": "sudah",
     "sdh": "sudah",
@@ -25,7 +30,7 @@ KAMUS_SINGKATAN = {
     "min": "admin",
     "makasih": "terima kasih",
     "mksh": "terima kasih",
-    "thx": "terima kasih"
+    "thx": "terima kasih",
 }
 
 

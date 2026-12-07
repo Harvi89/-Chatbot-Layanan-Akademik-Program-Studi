@@ -7,7 +7,7 @@ from model.preprocessing import bersihkan_teks
 
 
 class ChatbotIntentModel:
-    def __init__(self, pendekatan="M3", threshold=0.45, gunakan_char_wb=True, gunakan_normalisasi=True):
+    def __init__(self, pendekatan="M3", threshold=0.25, gunakan_char_wb=True, gunakan_normalisasi=True):
         self.pendekatan = pendekatan
         self.threshold = threshold
         self.gunakan_char_wb = gunakan_char_wb
@@ -21,7 +21,7 @@ class ChatbotIntentModel:
 
         self.vectorizer = TfidfVectorizer(analyzer=analyzer, ngram_range=ngram_range)
         self.X_train_vec = None
-        self.clf = LogisticRegression(max_iter=1000, random_state=42)
+        self.clf = LogisticRegression(C=10.0, max_iter=1000, random_state=42)
 
     def latih(self, path_intents_json: str):
         with open(path_intents_json, "r", encoding="utf-8") as f:
@@ -30,6 +30,8 @@ class ChatbotIntentModel:
         self.X_train_text = []
         self.y_train = []
         for intent, konten in self.kb.items():
+            if intent == "sensitif":
+                continue
             for contoh in konten.get("contoh", []):
                 teks_bersih = bersihkan_teks(contoh, self.gunakan_normalisasi)
                 self.X_train_text.append(teks_bersih)
@@ -81,12 +83,20 @@ class ChatbotIntentModel:
                 "intent": "fallback",
                 "skor": round(skor, 4),
                 "respons": "Maaf, pertanyaan tersebut di luar cakupan informasi otomatis. Silakan hubungi admin program studi.",
-                "sumber": None
+                "sumber": None,
             }
         data_intent = self.kb[intent]
+        teks_lower = teks.lower()
+        jawaban_terpilih = data_intent["respons"][0]
+
+        for sub in data_intent.get("sub_respons", []):
+            if any(kk in teks_lower for kk in sub.get("kata_kunci", [])):
+                jawaban_terpilih = sub["jawaban"]
+                break
+
         return {
             "intent": intent,
             "skor": round(skor, 4),
-            "respons": data_intent["respons"][0],
-            "sumber": data_intent.get("sumber")
+            "respons": jawaban_terpilih,
+            "sumber": data_intent.get("sumber"),
         }

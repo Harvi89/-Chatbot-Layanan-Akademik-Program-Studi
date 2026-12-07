@@ -42,13 +42,13 @@ def evaluasi_model(model, df_eval: pd.DataFrame) -> dict:
         "y_pred": y_pred,
         "labels": labels,
         "report": classification_report(y_true, y_pred, zero_division=0),
-        "cm": confusion_matrix(y_true, y_pred, labels=labels)
+        "cm": confusion_matrix(y_true, y_pred, labels=labels),
     }
 
 
 def cari_threshold_terbaik(model, df_val: pd.DataFrame, kandidat_threshold=None) -> tuple[float, pd.DataFrame]:
     if kandidat_threshold is None:
-        kandidat_threshold = np.arange(0.20, 0.85, 0.05)
+        kandidat_threshold = np.arange(0.08, 0.65, 0.02)
 
     hasil = []
     for th in kandidat_threshold:
@@ -57,7 +57,7 @@ def cari_threshold_terbaik(model, df_val: pd.DataFrame, kandidat_threshold=None)
         hasil.append({
             "threshold": model.threshold,
             "macro_f1": res["macro_f1"],
-            "precision_fallback": res["precision_fallback"]
+            "precision_fallback": res["precision_fallback"],
         })
 
     df_hasil = pd.DataFrame(hasil)
