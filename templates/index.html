@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asisten Layanan Akademik · S1 Informatika</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <aside class="side" aria-label="Tentang chatbot">
+      <div class="brand">
+        <h1>Asisten Layanan Akademik</h1>
+        <p>S1 Informatika, Universitas Negeri Padang</p>
+      </div>
+
+      <div class="notice notice-bot" role="note">
+        <strong>Anda sedang berbicara dengan chatbot, bukan admin prodi.</strong>
+        <span>Jawaban hanya dari informasi resmi prodi. Pertanyaan di luar cakupan diarahkan ke admin.</span>
+      </div>
+
+      <section class="topics" aria-labelledby="topik-judul">
+        <h2 id="topik-judul">Yang bisa ditanyakan</h2>
+        <ul id="topik" class="topic-list"></ul>
+      </section>
+
+      <div class="notice" role="note">
+        <strong>Privasi</strong>
+        <span>Jangan kirim NIM, nomor HP, atau data pribadi lain. Bila terlanjur, NIM dan nomor HP disamarkan sebelum log disimpan.</span>
+        <span id="llm-info" hidden>Pertanyaan yang tidak dikenali dapat diteruskan ke layanan AI pihak ketiga (setelah data pribadi disamarkan).</span>
+      </div>
+    </aside>
+
+    <main class="chat">
+      <div id="pesan" class="messages" role="log" aria-live="polite" aria-label="Percakapan"></div>
+
+      <form id="form" class="composer" autocomplete="off">
+        <label for="input" class="sr-only">Tulis pertanyaan</label>
+        <textarea id="input" rows="1" placeholder="Tulis pertanyaan, misalnya: krs saya belum disetujui" maxlength="500"></textarea>
+        <span id="hitung" class="count" aria-hidden="true"></span>
+        <button type="submit" id="kirim">Kirim</button>
+      </form>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
