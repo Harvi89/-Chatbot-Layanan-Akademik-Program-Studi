@@ -1,0 +1,6 @@
+{
+  "model_aktif": "M3",
+  "threshold": 0.45,
+  "gunakan_char_wb": true,
+  "gunakan_normalisasi": true
+}
