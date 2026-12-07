@@ -1,0 +1,76 @@
+kalimat,intent,penulis
+kapan jadwal perkuliahan semester ganjil mulai,jadwal,Mhs_01
+min cara cek jadwal kelas dimana ya,jadwal,Mhs_02
+jdwal matkul hari senin apa aja min,jadwal,Mhs_03
+dimana bisa lihat jam masuk kuliah semester ini,jadwal,Mhs_04
+jadwal ruang kuliah informatika liat dimna,jadwal,Mhs_05
+gimana prosedur pengisian krs online,krs,Mhs_01
+min krs ku blm di acc sama dosen pa,krs,Mhs_02
+batas waktu revisi krs sampai tanggal berapa ya,krs,Mhs_03
+krs error pas mau ngambil matkul pilihan solusinya gimana,krs,Mhs_06
+cara batal tambah mata kuliah di portal gimana min,krs,Mhs_07
+cara bayar uang kuliah tunggal lewat bank apa aja,ukt,Mhs_01
+kapan tenggat pembayaran ukt semester depan,ukt,Mhs_04
+syarat mengajukan penurunan golongan ukt apa saja,ukt,Mhs_08
+bisa minta cicilan pembayaran ukt gak min,ukt,Mhs_09
+kalau telat bayar ukt kena denda atau gimana ya,ukt,Mhs_10
+syarat mengurus cuti kuliah apa aja min,cuti,Mhs_02
+maksimal cuti akademik boleh berapa semester,cuti,Mhs_05
+formulir pengajuan berhenti sementara download dimana,cuti,Mhs_07
+prosedur aktif kuliah lagi setelah cuti gimana,cuti,Mhs_11
+kalau cuti tetap bayar ukt penuh gak min,cuti,Mhs_12
+syarat maju seminar proposal tugas akhir apa aja,skripsi,Mhs_03
+cara pengajuan judul skripsi ke koordinator gimana,skripsi,Mhs_06
+kapan pendaftaran sidang kompre dibuka min,skripsi,Mhs_08
+pedoman penulisan skripsi prodi informatika download dimana,skripsi,Mhs_09
+syarat daftar semhas skripsi harus bebas teori dulu ya,skripsi,Mhs_11
+info beasiswa yang lagi buka bulan ini apa min,beasiswa,Mhs_01
+syarat pencairan dana kip kuliah semester ini apa,beasiswa,Mhs_04
+ada rekomendasi beasiswa prestasi untuk semester 5 gak,beasiswa,Mhs_07
+berkas pendaftaran beasiswa dikumpulkan ke prodi atau rektorat,beasiswa,Mhs_10
+ipk minimal buat daftar beasiswa unggulan berapa ya,beasiswa,Mhs_12
+cara cetak transkrip nilai sementara gimana min,transkrip,Mhs_02
+syarat legalisir khs dan transkrip di fakultas teknik,transkrip,Mhs_05
+berapa lama proses pengesahan transkrip nilai,transkrip,Mhs_08
+mau minta tanda tangan kajur buat transkrip nilai prosedurnya gimana,transkrip,Mhs_09
+khs semester kemaren nilainya blm keluar semua min,transkrip,Mhs_11
+nomor wa admin prodi informatika berapa ya min,kontak,Mhs_03
+alamat email resmi jurusan teknik informatika apa,kontak,Mhs_06
+jam layanan tata usaha prodi buka sampai jam berapa,kontak,Mhs_07
+kalau mau ketemu staf admin prodi di gedung mana ya,kontak,Mhs_10
+kontak person koordinator prodi s1 informatika,kontak,Mhs_12
+halo min mau nanya seputar akademik,salam,Mhs_01
+assalamualaikum selamat siang admin,salam,Mhs_04
+permisi kak mau tanya info kuliah,salam,Mhs_06
+selamat sore min boleh minta bantuannya,salam,Mhs_09
+oke siap makasih banyak infonya min,terima_kasih,Mhs_02
+terima kasih atas penjelasannya sangat membantu,terima_kasih,Mhs_05
+makasi min jawabannya jelas banget,terima_kasih,Mhs_08
+syarat pendaftaran wisuda periode depan apa aja min,wisuda,Mhs_03
+kapan batas akhir unggah berkas yudisium dan wisuda,wisuda,Mhs_06
+cara daftar wisuda online di portal unp gimana,wisuda,Mhs_10
+syarat bebas pustaka untuk keperluan wisuda gimana min,wisuda,Mhs_11
+syarat mengajukan magang pkl minimal sudah lulus berapa sks,magang_pkl,Mhs_01
+cara minta surat pengantar magang ke perusahaan gimana min,magang_pkl,Mhs_04
+konversi nilai program magang mbkm ke matkul prodi gimana,magang_pkl,Mhs_07
+format laporan akhir kerja praktek pkl ambil dimana,magang_pkl,Mhs_12
+cara ngurus surat keterangan aktif kuliah buat tunjangan orang tua,surat_aktif_kuliah,Mhs_02
+berapa hari proses pembuatan surat aktif kuliah min,surat_aktif_kuliah,Mhs_05
+syarat bikin surat masih aktif kuliah apa aja ya,surat_aktif_kuliah,Mhs_08
+link pengajuan surat aktif kuliah online dimana min,surat_aktif_kuliah,Mhs_09
+kapan jadwal bimbingan perwalian sebelum isi krs,perwalian,Mhs_03
+cara konsultasi akademik dengan dosen pa gimana min,perwalian,Mhs_06
+kalau dosen pa lagi tugas luar kota validasi perwalian ke siapa,perwalian,Mhs_10
+apakah perwalian wajib tatap muka atau boleh online,perwalian,Mhs_11
+rekomendasi tempat makan nasi padang murah dekat kampus,fallback,Mhs_01
+besok di kota padang hujan atau cerah ya min,fallback,Mhs_02
+cara instal ulang windows 11 di laptop gimana,fallback,Mhs_03
+min jualan pulsa atau paket data gak,fallback,Mhs_04
+siapa pemenang piala dunia tahun ini,fallback,Mhs_05
+rekomendasi drakor terbaru yang seru ditonton apa ya,fallback,Mhs_06
+harga tiket pesawat padang jakarta berapa sekarang,fallback,Mhs_07
+tolong buatkan puisi tentang senja di pantai air manis,fallback,Mhs_08
+kapan jadwal pertandingan timnas indonesia berikutnya,fallback,Mhs_09
+resep cara membuat rendang daging yang empuk,fallback,Mhs_10
+dimana tempat servis hp terdekat dari unp,fallback,Mhs_11
+berapa harga sewa kos bulanan di sekitar air tawar,fallback,Mhs_12
