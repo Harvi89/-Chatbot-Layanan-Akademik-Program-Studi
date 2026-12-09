@@ -1,8 +1,10 @@
-"""Flask: portal akademik, POST /chat, sesi percakapan, idle/auto-tutup, riwayat read-only, log ber-masking NIM."""
+"""Flask: portal akademik tanpa login, POST /chat, sesi percakapan (idle, auto-tutup, riwayat read-only),
+umpan balik jawaban, dan log SQLite ber-masking NIM."""
 import json
 import math
 import os
 import random
+import re
 import secrets
 import time
 
@@ -14,9 +16,43 @@ from chatbot.nlu import FALLBACK, Chatbot, load_kb
 from chatbot.privacy import mask_pii
 from chatbot.safety import RESPONS as RESPONS_SENSITIF
 from chatbot.safety import deteksi_sensitif
+from model.preprocessing import bersihkan_teks
 
 CONFIG_DEFAULT = dict(method="logreg", norm=True, char=True, threshold=0.39)
 TIDAK_DISIMPAN = "[tidak disimpan]"
+BUKAN_TOPIK = ("salam", "terima_kasih", "sensitif")  # tidak tampil sebagai topik dan tidak ditawarkan ke LLM
+
+
+# Nama tampilan topik. load_kb() membuat label otomatis ("Krs", "Ukt"), jadi singkatan dibetulkan di sini.
+# Bila sebuah intent di intents.json punya kunci "label" sendiri, kunci itu yang dipakai.
+LABEL_TOPIK = {
+    "jadwal": "Jadwal kuliah", "krs": "KRS", "ukt": "UKT", "cuti": "Cuti akademik", "skripsi": "Skripsi",
+    "beasiswa": "Beasiswa", "transkrip": "Transkrip & KHS", "kontak": "Kontak admin prodi",
+    "wisuda": "Wisuda & yudisium", "magang_pkl": "Magang / PKL", "surat_aktif_kuliah": "Surat aktif kuliah",
+    "perwalian": "Perwalian & dosen PA",
+}
+
+
+def cari_kb():
+    """intents.json boleh di folder utama (susunan repo ini) atau di data/."""
+    for p in (BASE_DIR / "data" / "intents.json", BASE_DIR / "intents.json"):
+        if p.exists():
+            return p
+    raise FileNotFoundError("intents.json tidak ditemukan (cari di data/ dan folder utama)")
+
+
+def bersih(v):
+    """Nilai '-' atau kosong pada intents.json berarti tidak ada."""
+    return None if v in (None, "", "-") else v
+
+
+def pilih_respons(item, teks):
+    """Pakai sub_respons bila kata kuncinya muncul di pertanyaan; selain itu salah satu respons umum."""
+    t = teks.lower()
+    for sub in item.get("sub_respons", []):
+        if any(re.search(r"\b" + re.escape(k.lower()), t) for k in sub.get("kata_kunci", [])):
+            return sub["jawaban"]
+    return random.choice(item["respons"])
 
 
 def create_app(test_config=None):
@@ -28,35 +64,59 @@ def create_app(test_config=None):
     cfg = dict(
         DB_PATH=os.environ.get("DB_PATH", str(BASE_DIR / "logs.db")),
         MAX_LEN=int(os.environ.get("MAX_LEN", "500")),
-        RETENSI_HARI=int(os.environ.get("RETENSI_HARI", "90")),
+        RETENSI_HARI=int(os.environ.get("RETENSI_HARI", "30")),   # sama dengan docs/kebijakan_privasi.md
         SIMPAN_PESAN=os.environ.get("SIMPAN_PESAN", "1") == "1",
         ADMIN_EMAIL=admin_email,
         ADMIN_CHAT_URL=os.environ.get("ADMIN_CHAT_URL") or f"mailto:{admin_email}",
         IDLE_DETIK=int(os.environ.get("IDLE_DETIK", "300")),    # 5 menit tanpa pesan -> "masih di sini?"
         TUTUP_DETIK=int(os.environ.get("TUTUP_DETIK", "60")),   # 1 menit tanpa respons -> sesi ditutup
+        # Tautan "Sumber" di setiap jawaban. Kosongkan (SUMBER_URL=) untuk memakai tautan per intent dari intents.json.
+        SUMBER_URL=os.environ.get("SUMBER_URL", "https://informatika.ft.unp.ac.id"),
+        # Skor di antara ambang fallback dan AMBANG_YAKIN = "zona ragu": bot bertanya balik, tidak menebak.
+        AMBANG_YAKIN=float(os.environ["AMBANG_YAKIN"]) if os.environ.get("AMBANG_YAKIN") else None,
     )
     cfg.update(test_config or {})
     app.config.update(cfg)
     DB = lambda: app.config["DB_PATH"]  # noqa: E731
 
-    kb = load_kb(BASE_DIR / "data" / "intents.json")
+    kb_path = cari_kb()
+    kb = load_kb(kb_path)
+    mentah = json.loads(kb_path.read_text(encoding="utf-8"))
+    for k, v in kb.items():
+        if "label" not in mentah.get(k, {}) and k in LABEL_TOPIK:
+            v["label"] = LABEL_TOPIK[k]
     model_cfg = dict(CONFIG_DEFAULT)
     cfg_file = BASE_DIR / "reports" / "config.json"
     if cfg_file.exists():
         model_cfg.update(json.loads(cfg_file.read_text(encoding="utf-8")))
     bot = Chatbot(kb, method=model_cfg["method"], norm=model_cfg["norm"],
                   char=model_cfg["char"], threshold=model_cfg["threshold"])
+    daftar_llm = {k: v["label"] for k, v in kb.items() if k != "sensitif"}
+    if app.config["AMBANG_YAKIN"] is None:
+        app.config["AMBANG_YAKIN"] = float(model_cfg.get("ambang_yakin", 0.40))
+
+    def kandidat_topik(teks, intent_utama, k=3):
+        """Tiga topik paling mungkin (untuk tombol saran). Bila model tidak punya probabilitas, hanya topik utama."""
+        try:
+            e = bot.engine
+            vec = e.vectorizer.transform([bersihkan_teks(teks, e.gunakan_normalisasi)])
+            urut = sorted(zip(e.clf.classes_, e.clf.predict_proba(vec)[0]), key=lambda x: -x[1])
+            hasil = [str(i) for i, _ in urut if str(i) not in BUKAN_TOPIK][:k]
+        except Exception:
+            hasil = [intent_utama] if intent_utama not in BUKAN_TOPIK else []
+        return [dict(intent=i, label=kb[i]["label"], contoh=kb[i]["contoh"][0]) for i in hasil if i in kb]
 
     store.init_db(DB())
     sesi.init_db(DB())
 
     # ---- retensi log + riwayat (saat start, lalu paling cepat sekali per jam) ----
-    bersih = {"t": None}
+    bersih_state = {"t": None}
 
     def bersihkan(paksa=False):
-        if not paksa and bersih["t"] is not None and time.monotonic() - bersih["t"] < 3600:
+        t = bersih_state["t"]
+        if not paksa and t is not None and time.monotonic() - t < 3600:
             return
-        bersih["t"] = time.monotonic()
+        bersih_state["t"] = time.monotonic()
         store.hapus_kedaluwarsa(DB(), app.config["RETENSI_HARI"])
         sesi.hapus_kedaluwarsa(DB(), app.config["RETENSI_HARI"])
 
@@ -112,7 +172,7 @@ def create_app(test_config=None):
     def jawab(**kw):
         dasar = dict(intent=FALLBACK, skor=0.0, respons="", fallback=False, rute_admin=False,
                      metode="lokal", sumber=None, diperbarui=None, kontak=None,
-                     tombol=[], chat_admin_url=None, sesi_id=None)
+                     tombol=[], chat_admin_url=None, sesi_id=None, saran=[])
         dasar.update(kw)
         return dasar
 
@@ -132,7 +192,7 @@ def create_app(test_config=None):
             llm_aktif=llm.aktif(), max_len=app.config["MAX_LEN"], retensi_hari=app.config["RETENSI_HARI"],
             idle_detik=app.config["IDLE_DETIK"], tutup_detik=app.config["TUTUP_DETIK"],
             topik=[dict(intent=k, label=v["label"], contoh=v["contoh"][0])
-                   for k, v in kb.items() if k not in ("salam", "terima_kasih")])
+                   for k, v in kb.items() if k not in BUKAN_TOPIK])
 
     # ---- chat ----
     @app.post("/chat")
@@ -176,18 +236,28 @@ def create_app(test_config=None):
             metode = "lokal"
             # 3) opsional: LLM memilih intent bila lokal fallback; gagal -> tetap fallback lokal
             if intent == FALLBACK and llm.aktif():
-                kandidat = llm.pilih_intent(masked, {k: v["label"] for k, v in kb.items()})
+                kandidat = llm.pilih_intent(masked, daftar_llm)
                 if kandidat and kandidat != FALLBACK:
                     intent, metode = kandidat, "llm"
-            if intent == FALLBACK:
+            saran = []
+            if intent not in (FALLBACK,) and intent in kb and skor < app.config["AMBANG_YAKIN"]:
+                saran = kandidat_topik(masked, intent)   # tidak cukup yakin: tanya balik
+            if saran:
+                out = jawab(intent="ragu", skor=round(skor, 4), metode=metode, saran=saran,
+                            kontak=app.config["ADMIN_EMAIL"], chat_admin_url=app.config["ADMIN_CHAT_URL"],
+                            respons="Saya kurang yakin dengan maksud pertanyaan Anda. Apakah salah satu topik ini "
+                                    "yang Anda maksud? Jika bukan, silakan hubungi admin prodi.")
+            elif intent == FALLBACK or intent not in kb:
                 out = jawab(skor=round(skor, 4), fallback=True, rute_admin=True, metode=metode,
                             kontak=app.config["ADMIN_EMAIL"],
                             respons="Maaf, saya belum memahami pertanyaan itu. Silakan hubungi admin prodi.")
             else:
                 item = kb[intent]
+                ada_sumber = bersih(item.get("sumber")) is not None   # salam/terima kasih tidak punya sumber
+                sumber = (app.config["SUMBER_URL"] or bersih(item.get("sumber"))) if ada_sumber else None
                 out = jawab(intent=intent, skor=round(skor, 4), metode=metode,
-                            respons=random.choice(item["respons"]),
-                            sumber=item.get("sumber"), diperbarui=item.get("diperbarui"))
+                            respons=pilih_respons(item, masked),
+                            sumber=sumber, diperbarui=bersih(item.get("diperbarui")))
             store.simpan(DB(), out["intent"], out["skor"],
                          masked if app.config["SIMPAN_PESAN"] else None, out["rute_admin"], metode)
 
@@ -198,6 +268,18 @@ def create_app(test_config=None):
         sesi.sentuh(DB(), s["id"], now)
         out["sesi_id"] = s["id"]
         return jsonify(out)
+
+    # ---- umpan balik jawaban (jempol) ----
+    @app.post("/umpan-balik")
+    def umpan_balik():
+        data = request.get_json(silent=True) or {}
+        intent, nilai = data.get("intent"), data.get("nilai")
+        if nilai not in (1, -1) or isinstance(nilai, bool):
+            return jsonify(error="Nilai harus 1 (membantu) atau -1 (kurang membantu)."), 400
+        if intent != FALLBACK and intent not in kb:
+            return jsonify(error="Intent tidak dikenal."), 400
+        store.simpan_umpan_balik(DB(), intent, nilai)
+        return jsonify(status="ok"), 201
 
     # ---- sesi ----
     @app.get("/sesi/status")

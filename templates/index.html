@@ -7,14 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="{{ url_for('static', filename='tema.js') }}"></script>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <div class="app">
     <aside class="side" aria-label="Tentang chatbot">
       <div class="brand">
-        <h1>Asisten Layanan Akademik</h1>
-        <p>S1 Informatika, Universitas Negeri Padang</p>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1>Asisten Layanan Akademik</h1>
+          <p>S1 Informatika, Universitas Negeri Padang</p>
+        </div>
       </div>
 
       <div class="notice notice-bot" role="note">
@@ -32,6 +36,8 @@
         <span>Jangan kirim NIM, nomor HP, atau data pribadi lain. Bila terlanjur, NIM dan nomor HP disamarkan sebelum log disimpan.</span>
         <span id="llm-info" hidden>Pertanyaan yang tidak dikenali dapat diteruskan ke layanan AI pihak ketiga (setelah data pribadi disamarkan).</span>
       </div>
+
+      <button type="button" id="tema-btn" class="tema-btn" aria-pressed="false"><span class="tema-teks">Mode gelap</span></button>
     </aside>
 
     <main class="chat">

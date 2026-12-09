@@ -28,6 +28,28 @@
     return m;
   }
 
+  const IC_NAIK = '<svg class="ic" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.3a2 2 0 0 0 2-1.7l1.4-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>';
+  const IC_TURUN = '<svg class="ic" viewBox="0 0 24 24"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.7a2 2 0 0 0-2 1.7l-1.4 9a2 2 0 0 0 2 2.3H10zM17 2h2.7A2.3 2.3 0 0 1 22 4v7a2.3 2.3 0 0 1-2.3 2H17"/></svg>';
+
+  // jempol: rating jawaban (hanya intent dan nilai yang dikirim, tanpa teks dan tanpa identitas)
+  function tambahRating(msg, intent) {
+    const w = document.createElement("div");
+    w.className = "rate";
+    w.append("Membantu?");
+    [[1, "naik", "Membantu", IC_NAIK], [-1, "turun", "Kurang membantu", IC_TURUN]].forEach(([nilai, kls, judul, svg]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = kls; b.title = judul; b.setAttribute("aria-label", judul);
+      b.innerHTML = svg;
+      b.addEventListener("click", () => {
+        w.className = "rate selesai";
+        w.textContent = "Terima kasih atas masukannya";
+        api("/umpan-balik", "POST", { intent, nilai });
+      });
+      w.appendChild(b);
+    });
+    msg.appendChild(w);
+  }
+
   function hapusAksi() { log.querySelectorAll(".actions").forEach((a) => a.remove()); }
 
   function aksi(msg, daftar) {
@@ -193,6 +215,7 @@
       sesiId = d.sesi_id;
       const m = tambah("bot" + (d.rute_admin ? " route" : ""), d.respons);
       metaBot(m, d, labels[d.intent]);
+      if (d.intent !== "sensitif") tambahRating(m, d.intent);
       if (d.tombol && d.tombol.length) {
         const peta = {
           chat_admin: { label: "Chat Admin", primary: true, fn: () => window.open(d.chat_admin_url, "_blank", "noopener") },

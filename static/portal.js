@@ -48,9 +48,12 @@
       b.type = "button";
       b.className = "tile";
       b.style.setProperty("--tc", warna[t.intent] || "#7c8cff");
+      const ikon = (window.IKON_TOPIK || {})[t.intent] || "i-chat";
+      const ti = document.createElement("span"); ti.className = "ti";
+      ti.innerHTML = '<svg class="ic"><use href="#' + ikon + '"/></svg>';
       const j = document.createElement("strong"); j.textContent = t.label;
-      const c = document.createElement("span"); c.textContent = "\u201C" + t.contoh + "\u201D";
-      b.append(j, c);
+      const c = document.createElement("span"); c.className = "cth"; c.textContent = "\u201C" + t.contoh + "\u201D";
+      b.append(ti, j, c);
       b.addEventListener("click", () => { buka(); window.dispatchEvent(new CustomEvent("tanya", { detail: t.contoh })); });
       tiles.appendChild(b);
     });
@@ -59,9 +62,9 @@
   // ---- contoh percakapan yang mengetik sendiri (dekoratif) ----
   const demo = document.getElementById("demo-body");
   const contoh = [
-    { q: "min krs ku blm di acc pa", tag: "KRS", warna: warna.krs, a: "KRS diisi di portal akademik dan disetujui dosen PA. Jika belum disetujui, hubungi dosen PA Anda." },
-    { q: "cara bayar ukt", tag: "UKT", warna: warna.ukt, a: "Informasi UKT (besaran, batas bayar, dan keringanan) tersedia di laman keuangan universitas." },
-    { q: "rekomendasi warung bakso", tag: null, a: "Maaf, saya belum memahami pertanyaan itu. Silakan hubungi admin prodi." },
+    {"q": "min krs ku blm di acc pa", "tag": "KRS", "warna": warna.krs, "a": "Jika KRS belum di-ACC, silakan hubungi Dosen PA secara sopan untuk meminta validasi. Apabila Dosen PA berhalangan hingga mendekati tenggat, segera hubungi admin prodi."},
+    {"q": "cara bayar ukt", "tag": "UKT", "warna": warna.ukt, "a": "Informasi tagihan, kanal pembayaran bank mitra, dan prosedur pengajuan penyesuaian UKT tersedia di laman resmi UKT UNP."},
+    {"q": "rekomendasi warung bakso", "tag": null, "a": "Maaf, saya belum memahami pertanyaan itu. Silakan hubungi admin prodi."}
   ];
   const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 

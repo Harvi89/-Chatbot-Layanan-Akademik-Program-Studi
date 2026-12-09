@@ -1,7 +1,11 @@
-// Warna tiap topik (dipakai chip, tag topik, dan kartu di portal).
+// Warna dan ikon tiap topik (dipakai chip, tag jawaban, dan kartu di portal).
 window.WARNA_TOPIK = {
-  jadwal: "#4FD8C4", krs: "#8E9CFF", ukt: "#F7C85F", cuti: "#FF9DA7", skripsi: "#C69BFF",
-  beasiswa: "#6BE8A6", transkrip: "#7CD4FF", kontak: "#FFB878", wisuda: "#FF9ED2",
-  magang_pkl: "#B7E85A", surat_aktif: "#5EEAD4", perwalian: "#FFA894", kalender_akademik: "#9BB8FF",
-  nilai: "#FFE08A",
+  jadwal: "#0EA5A4", krs: "#4458F0", ukt: "#F59E0B", cuti: "#F43F5E", skripsi: "#8B5CF6",
+  beasiswa: "#10B981", transkrip: "#0EA5E9", kontak: "#F97316", wisuda: "#EC4899",
+  magang_pkl: "#65A30D", surat_aktif_kuliah: "#14B8A6", perwalian: "#E11D48",
+};
+window.IKON_TOPIK = {
+  jadwal: "i-clock", krs: "i-list", ukt: "i-wallet", cuti: "i-pause", skripsi: "i-book",
+  beasiswa: "i-award", transkrip: "i-file", kontak: "i-mail", wisuda: "i-cap",
+  magang_pkl: "i-brief", surat_aktif_kuliah: "i-filetext", perwalian: "i-users",
 };
