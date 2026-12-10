@@ -1,0 +1,39 @@
+# Rahasia dan konfigurasi lokal (jangan pernah di-commit; .env.example tetap ikut)
+.env
+.env.*
+!.env.example
+
+# Database log dan riwayat percakapan (berisi data pengguna)
+logs.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Lingkungan virtual
+venv/
+.venv/
+env/
+
+# Notebook
+.ipynb_checkpoints/
+
+# Editor dan sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log dan file sementara
+*.log
+*.tmp
+*.bak
+*.swp

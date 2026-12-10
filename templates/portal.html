@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal Akademik · S1 Informatika UNP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="{{ url_for('static', filename='tema.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+<body class="portal-body">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15h.01M12 15h.01M16 15h.01"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 8V5M9 13h.01M15 13h.01M9.5 16.5h5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-filetext" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5zM14 3v5h5M9 12h3M9 16h6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="rail">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <div>
+          <strong>Portal Akademik</strong>
+          <span>S1 Informatika, UNP</span>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Menu portal">
+        <a href="#beranda" data-nav="beranda" style="--tc:#4458F0"><span class="ni"><svg class="ic"><use href="#i-home"/></svg></span>Beranda</a>
+        <a href="#jadwal" data-nav="jadwal" style="--tc:#0EA5A4"><span class="ni"><svg class="ic"><use href="#i-clock"/></svg></span>Jadwal kuliah</a>
+        <a href="#krs" data-nav="krs" style="--tc:#8B5CF6"><span class="ni"><svg class="ic"><use href="#i-list"/></svg></span>KRS</a>
+        <a href="#khs" data-nav="khs" style="--tc:#EC4899"><span class="ni"><svg class="ic"><use href="#i-award"/></svg></span>KHS dan transkrip</a>
+        <a href="#ukt" data-nav="ukt" style="--tc:#F59E0B"><span class="ni"><svg class="ic"><use href="#i-wallet"/></svg></span>Informasi UKT</a>
+        <a href="#kalender" data-nav="kalender" style="--tc:#10B981"><span class="ni"><svg class="ic"><use href="#i-cal"/></svg></span>Kalender akademik</a>
+        <a href="#kontak" data-nav="kontak" style="--tc:#F97316"><span class="ni"><svg class="ic"><use href="#i-mail"/></svg></span>Kontak prodi</a>
+      </nav>
+
+      <div class="rail-bawah">
+        <p class="demo-badge" title="Halaman ini terbuka tanpa login dan berisi data contoh">Tanpa login, data contoh</p>
+        <button type="button" id="tema-btn" class="tema-btn" aria-pressed="false"><svg class="ic"><use href="#i-moon"/></svg><span class="tema-teks">Mode gelap</span></button>
+      </div>
+    </aside>
+
+    <main class="content" id="konten">
+      <section data-page="beranda">
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Ada pertanyaan soal kuliah? Tanya dulu ke chatbot.</h1>
+            <p class="lead">Jadwal, KRS, UKT, cuti, skripsi, sampai wisuda. Dijawab dari informasi resmi prodi, kapan saja. Kalau di luar cakupan, Anda diarahkan ke admin.</p>
+            <div class="hero-cta">
+              <button type="button" class="btn-open" data-open-chat><svg class="ic"><use href="#i-chat"/></svg>Mulai bertanya</button>
+              <a class="btn-ghost" href="#jadwal">Lihat jadwal kuliah</a>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+            <span class="float-pill p1" style="--tc:#4458F0">KRS</span>
+            <span class="float-pill p2" style="--tc:#F59E0B">UKT</span>
+            <span class="float-pill p3" style="--tc:#0EA5A4">Jadwal</span>
+            <div class="demo">
+              <div class="demo-head"><span class="demo-av"></span><strong>Contoh percakapan</strong></div>
+              <div class="demo-body" id="demo-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Tanyakan tentang</h2>
+        <p class="section-sub">Pilih topik untuk langsung mencoba, atau ketik pertanyaan sendiri.</p>
+        <div class="tiles" id="tiles"></div>
+      </section>
+
+      <section data-page="jadwal" hidden>
+        <h1>Jadwal kuliah</h1>
+        <p class="lead">Contoh jadwal semester berjalan.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Hari</th><th>Jam</th><th>Mata kuliah</th><th>Ruang</th><th>Dosen</th></tr></thead>
+          <tbody>
+            <tr><td>Senin</td><td>08.00–10.30</td><td>Artificial Intelligence</td><td>Lab 1</td><td>Dosen A</td></tr>
+            <tr><td>Selasa</td><td>10.30–13.00</td><td>Basis Data</td><td>R. 204</td><td>Dosen B</td></tr>
+            <tr><td>Rabu</td><td>08.00–10.30</td><td>Rekayasa Perangkat Lunak</td><td>R. 201</td><td>Dosen C</td></tr>
+            <tr><td>Kamis</td><td>13.00–15.30</td><td>Jaringan Komputer</td><td>Lab 2</td><td>Dosen D</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section data-page="krs" hidden>
+        <h1>Kartu Rencana Studi</h1>
+        <p class="lead">Contoh KRS. KRS diisi di portal akademik resmi dan disetujui dosen PA.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kode</th><th>Mata kuliah</th><th>SKS</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>INF301</td><td>Artificial Intelligence</td><td>3</td><td><span class="pill ok">Disetujui</span></td></tr>
+            <tr><td>INF302</td><td>Basis Data</td><td>3</td><td><span class="pill ok">Disetujui</span></td></tr>
+            <tr><td>INF303</td><td>Rekayasa Perangkat Lunak</td><td>3</td><td><span class="pill wait">Menunggu persetujuan PA</span></td></tr>
+            <tr><td>INF304</td><td>Jaringan Komputer</td><td>3</td><td><span class="pill ok">Disetujui</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section data-page="khs" hidden>
+        <h1>KHS dan transkrip</h1>
+        <p class="lead">Contoh ringkasan hasil studi. Transkrip resmi dicetak lewat portal akademik; legalisir diurus ke bagian akademik.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Semester</th><th>SKS</th><th>IPS</th><th>IPK</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>20</td><td>3,50</td><td>3,50</td></tr>
+            <tr><td>2</td><td>21</td><td>3,60</td><td>3,55</td></tr>
+            <tr><td>3</td><td>22</td><td>3,45</td><td>3,52</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section data-page="ukt" hidden>
+        <h1>Informasi UKT</h1>
+        <p class="lead">Besaran, batas pembayaran, dan keringanan UKT diumumkan di laman keuangan universitas. Pertanyaan tentang kondisi keuangan pribadi sebaiknya disampaikan langsung ke admin prodi atau bagian kemahasiswaan.</p>
+      </section>
+
+      <section data-page="kalender" hidden>
+        <h1>Kalender akademik</h1>
+        <p class="lead">Contoh agenda semester berjalan. Tanggal resmi mengikuti pengumuman universitas.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kegiatan</th><th>Keterangan</th></tr></thead>
+          <tbody>
+            <tr><td>Pengisian KRS</td><td>Awal semester</td></tr>
+            <tr><td>Ujian tengah semester</td><td>Pertengahan semester</td></tr>
+            <tr><td>Ujian akhir semester</td><td>Akhir semester</td></tr>
+            <tr><td>Libur semester</td><td>Setelah ujian akhir</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section data-page="kontak" hidden>
+        <h1>Kontak prodi</h1>
+        <p class="lead">Admin prodi: <a href="mailto:informatika@contoh.ac.id">informatika@contoh.ac.id</a></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Tombol masuk Chatbot FAQ -->
+  <button type="button" id="chat-toggle" class="chat-fab" aria-expanded="false" aria-controls="chat-drawer">
+    <svg class="ic"><use href="#i-chat"/></svg><span>Chatbot FAQ</span>
+  </button>
+
+  <aside id="chat-drawer" class="drawer" role="dialog" aria-label="Chatbot FAQ" hidden>
+    <div class="drawer-head">
+      <span class="drawer-av" aria-hidden="true"></span>
+      <div class="drawer-title">
+        <strong>Chatbot FAQ</strong>
+        <span><i class="online"></i>Menjawab dari info resmi prodi</span>
+      </div>
+      <div class="drawer-actions">
+        <button type="button" id="riwayat-btn" class="icon-btn" aria-expanded="false" aria-controls="riwayat-panel" title="Riwayat percakapan">
+          <svg class="ic"><use href="#i-history"/></svg><span>Riwayat</span>
+        </button>
+        <button type="button" id="chat-close" class="icon-btn" aria-label="Sembunyikan panel chatbot" title="Sembunyikan">
+          <svg class="ic"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-notice" role="status">
+      <svg class="ic"><use href="#i-bot"/></svg>
+      <div>
+        <strong>Anda sedang berbicara dengan chatbot, bukan admin.</strong>
+        <span>Jangan kirim NIM atau nomor HP. Pertanyaan di luar cakupan diarahkan ke admin prodi.</span>
+      </div>
+    </div>
+
+    <section id="riwayat-panel" class="riwayat" aria-labelledby="riwayat-judul" hidden>
+      <div class="riwayat-head">
+        <h2 id="riwayat-judul">Riwayat percakapan</h2>
+        <button type="button" id="riwayat-kembali" class="icon-btn">Kembali ke percakapan</button>
+      </div>
+      <div id="riwayat-isi" class="riwayat-isi"></div>
+    </section>
+
+    <div class="chat">
+      <ul id="topik" class="topic-list chips" aria-label="Topik cepat"></ul>
+      <div id="pesan" class="messages" role="log" aria-live="polite" aria-label="Percakapan"></div>
+      <form id="form" class="composer" autocomplete="off">
+        <label for="input" class="sr-only">Tulis pertanyaan</label>
+        <textarea id="input" rows="1" placeholder="Tulis pertanyaan Anda" maxlength="500"></textarea>
+        <span id="hitung" class="count" aria-hidden="true"></span>
+        <button type="submit" id="kirim" aria-label="Kirim pesan"><svg class="ic"><use href="#i-send"/></svg></button>
+      </form>
+      <p id="llm-info" class="llm-info" hidden>Pertanyaan yang tidak dikenali dapat diteruskan ke layanan AI pihak ketiga setelah data pribadi disamarkan.</p>
+    </div>
+  </aside>
+
+  <script src="{{ url_for('static', filename='topik.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="{{ url_for('static', filename='portal.js') }}"></script>
+</body>
+</html>
