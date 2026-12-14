@@ -428,7 +428,7 @@ git push -u origin nama-branch
 
 | Peran | Anggota | Tanggung jawab di repository |
 |---|---|---|
-| Ketua / PM | (isi nama) | Project Charter, Kanban, laporan teknis, README |
+| Ketua / PM | Ichsan | Project Charter, Kanban, laporan teknis, README |
 | Data Engineer | Ragil | `intents.json`, `uji.csv`, verifikasi sumber, kata kunci sensitif (`chatbot/safety.py`) |
 | Model Engineer | Aurum | `model/`, evaluasi, ambang, analisis kesalahan |
 | App / Integration Engineer | Harviansyah | `app.py`, `templates/`, `static/`, sesi, log SQLite dengan masking, integrasi LLM opsional |
