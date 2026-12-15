@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Pindai kelas Tailwind di template dan JS (pesan chat dibuat lewat JS). */
+@source "../../templates";
+@source "../ui.js";
+@source "../app.js";
+@source "../portal.js";
+
+/* Mode gelap: tema.js memasang data-tema="dark" pada <html>. */
+@custom-variant dark (&:where([data-tema="dark"], [data-tema="dark"] *));
+
+/* ---- Token warna: terang bawaan, gelap opsional ---- */
+:root {
+  color-scheme: light;
+  --bg: #f3f5ff; --bg-2: #ffffff; --panel: #ffffff; --raised: #edf0ff; --line: #dadff5;
+  --text: #192150; --muted: #5a6696;
+  --accent: #4458f0; --accent-2: #8b3ff0; --accent-3: #ff4f9a; --accent-text: #3347d9;
+  --ok: #0e9f6e; --warn: #b45309; --warn-bg: #fff4d9; --warn-line: #f3c25c; --err: #d1334a;
+  --shadow: 0 8px 24px rgba(68, 88, 240, .10);
+  --shadow-lg: 0 24px 60px rgba(68, 88, 240, .22);
+  --avatar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='8' width='16' height='11' rx='4'/%3E%3Cpath d='M12 8V5M9 13h.01M15 13h.01M9.5 16.5h5'/%3E%3C/svg%3E");
+}
+html[data-tema="dark"] {
+  color-scheme: dark;
+  --bg: #0a0f1f; --bg-2: #0e1530; --panel: #111936; --raised: #19224a; --line: #27335f;
+  --text: #eef1ff; --muted: #9aa6cf; --accent: #7c8cff; --accent-2: #b07cff; --accent-text: #9fb0ff;
+  --warn: #f5c25b; --warn-bg: rgba(245, 194, 91, .12); --warn-line: rgba(245, 194, 91, .45);
+  --err: #ff8e8e; --ok: #5ee0a0;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .35); --shadow-lg: 0 30px 80px rgba(0, 0, 0, .6);
+}
+
+/* Nama utilitas: bg-page, bg-card, bg-raised, border-line, text-ink, text-muted, text-brand-ink, from-brand, dst. */
+@theme inline {
+  --color-page: var(--bg);
+  --color-card-2: var(--bg-2);
+  --color-card: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--accent);
+  --color-brand-2: var(--accent-2);
+  --color-brand-3: var(--accent-3);
+  --color-brand-ink: var(--accent-text);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-line: var(--warn-line);
+  --color-err: var(--err);
+  --shadow-soft: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --animate-masuk: masuk .28s cubic-bezier(.2, .8, .2, 1) both;
+  --animate-isi: isi .7s cubic-bezier(.2, .8, .2, 1) both;
+  --animate-lompat: lompat 1s ease-in-out infinite;
+  --animate-melayang: melayang 5s ease-in-out infinite alternate;
+  --animate-denyut: denyut 2.4s ease-out 1.2s 3;
+  --animate-buka: buka .28s cubic-bezier(.2, .8, .2, 1) both;
+  --animate-kedip: kedip 1s steps(1) infinite;
+
+  @keyframes masuk { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes isi { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes lompat { 0%, 70%, 100% { transform: translateY(0); opacity: .5; } 35% { transform: translateY(-5px); opacity: 1; } }
+  @keyframes melayang { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-9px) rotate(3deg); } }
+  @keyframes denyut {
+    0% { box-shadow: 0 12px 30px rgba(68, 88, 240, .5), 0 0 0 0 rgba(139, 63, 240, .5); }
+    70%, 100% { box-shadow: 0 12px 30px rgba(68, 88, 240, .5), 0 0 0 20px rgba(139, 63, 240, 0); }
+  }
+  @keyframes buka { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes kedip { 50% { opacity: 0; } }
+}
+
+@layer base {
+  html, body { height: 100%; }
+  body { font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* Ikon SVG: gambar garis mengikuti warna teks. Ukuran diubah dengan size-*. */
+  svg.ic { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+
+/* Avatar bot: gradasi + ikon robot (gambar latar tidak punya padanan utilitas siap pakai). */
+@layer components {
+  .bot-av { background: var(--avatar) center / 60% no-repeat, linear-gradient(135deg, var(--accent), var(--accent-2) 65%, var(--accent-3)); }
+  .bot-av-glass { background: var(--avatar) center / 58% no-repeat, rgba(255, 255, 255, .22); }
+}

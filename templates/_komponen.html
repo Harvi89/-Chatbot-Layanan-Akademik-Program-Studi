@@ -1,0 +1,21 @@
+{# Kotak tulis pesan dipakai di halaman penuh dan di panel portal. id harus tetap: dipakai app.js #}
+{% macro composer(placeholder, pad="px-[clamp(16px,5vw,64px)] pt-3 pb-5", count_pos="right-[calc(clamp(16px,5vw,64px)+62px)] bottom-7") %}
+<form id="form" class="relative flex items-end gap-2.5 {{ pad }}" autocomplete="off">
+  <label for="input" class="sr-only">Tulis pertanyaan</label>
+  <textarea id="input" rows="1" placeholder="{{ placeholder }}" maxlength="500"
+    class="max-h-35 flex-1 resize-none rounded-2xl border border-line bg-card px-4 py-3 text-ink transition placeholder:text-muted focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand/20 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-55"></textarea>
+  <span id="hitung" class="pointer-events-none absolute {{ count_pos }} text-[11px] text-muted" aria-hidden="true"></span>
+  <button type="submit" id="kirim" aria-label="Kirim pesan"
+    class="grid size-11.5 shrink-0 cursor-pointer place-items-center rounded-[15px] bg-linear-to-br from-brand to-brand-2 text-white shadow-lg shadow-brand/35 transition hover:-translate-y-px hover:-rotate-6 hover:brightness-110 active:scale-95 disabled:translate-y-0 disabled:rotate-0 disabled:cursor-default disabled:opacity-45">
+    <svg class="ic"><use href="#i-send"/></svg>
+  </button>
+</form>
+{% endmacro %}
+
+{# Tombol mode gelap; tema.js mengubah teks .tema-teks dan aria-pressed #}
+{% macro tombol_tema(extra="") %}
+<button type="button" id="tema-btn" aria-pressed="false"
+  class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-transparent px-3 py-2 text-[13px] font-semibold text-muted transition hover:bg-raised hover:text-ink {{ extra }}">
+  <svg class="ic size-4"><use href="#i-moon"/></svg><span class="tema-teks">Mode gelap</span>
+</button>
+{% endmacro %}

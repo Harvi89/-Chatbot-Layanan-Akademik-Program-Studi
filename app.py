@@ -10,7 +10,7 @@ import time
 
 from flask import Flask, g, jsonify, render_template, request
 
-from chatbot import llm, sesi, store
+from chatbot import llm, rag, sesi, store
 from chatbot.config import BASE_DIR, load_env
 from chatbot.nlu import FALLBACK, Chatbot, load_kb
 from chatbot.privacy import mask_pii
@@ -74,6 +74,12 @@ def create_app(test_config=None):
         SUMBER_URL=os.environ.get("SUMBER_URL", "https://informatika.ft.unp.ac.id"),
         # Skor di antara ambang fallback dan AMBANG_YAKIN = "zona ragu": bot bertanya balik, tidak menebak.
         AMBANG_YAKIN=float(os.environ["AMBANG_YAKIN"]) if os.environ.get("AMBANG_YAKIN") else None,
+        # RAG: cari potongan jawaban di knowledge base + dokumen bila klasifier fallback / ragu.
+        RAG_AKTIF=os.environ.get("RAG_AKTIF", "1") == "1",
+        RAG_AMBANG=float(os.environ.get("RAG_AMBANG", "0.12")),
+        RAG_CAKUPAN=float(os.environ.get("RAG_CAKUPAN", "0.5")),
+        RAG_TOP_K=int(os.environ.get("RAG_TOP_K", "3")),
+        RAG_DOKUMEN=os.environ.get("RAG_DOKUMEN", "knowledge,docs/kebijakan_privasi.md"),  # berkas/folder, pisah koma
     )
     cfg.update(test_config or {})
     app.config.update(cfg)
@@ -105,6 +111,38 @@ def create_app(test_config=None):
         except Exception:
             hasil = [intent_utama] if intent_utama not in BUKAN_TOPIK else []
         return [dict(intent=i, label=kb[i]["label"], contoh=kb[i]["contoh"][0]) for i in hasil if i in kb]
+
+    # ---- RAG: indeks dari knowledge base + dokumen tambahan ----
+    retriever = None
+    if app.config["RAG_AKTIF"]:
+        potongan = rag.potongan_dari_kb(kb, abaikan=BUKAN_TOPIK, sumber_url=app.config["SUMBER_URL"] or None)
+        for j in filter(None, (x.strip() for x in app.config["RAG_DOKUMEN"].split(","))):
+            potongan += rag.potongan_dari_jalur(BASE_DIR / j)
+        retriever = rag.Retriever(potongan, ambang=app.config["RAG_AMBANG"], k=app.config["RAG_TOP_K"],
+                                  cakupan_min=app.config["RAG_CAKUPAN"])
+        if not retriever.siap:
+            retriever = None
+    app.extensions["retriever"] = retriever
+
+    def jawab_rag(teks):
+        """Jawaban dari dokumen (RAG) atau None bila tidak ada dasar yang cukup kuat."""
+        if retriever is None:
+            return None
+        hasil = retriever.cari(teks)
+        if not hasil:
+            return None
+        metode, jawaban = "rag", None
+        if llm.aktif():
+            g = llm.jawab_rag(teks, [(p.judul, p.teks) for p, _ in hasil])
+            if g == llm.TIDAK_CUKUP:
+                return None            # LLM menilai dokumen tidak memuat jawabannya
+            if g:
+                metode, jawaban = "rag-llm", g
+        jawaban = jawaban or rag.jawaban_ekstraktif(hasil)
+        utama = hasil[0][0]
+        intent = utama.intent if utama.intent in kb else "rag"
+        return jawab(intent=intent, skor=round(hasil[0][1], 4), metode=metode, respons=jawaban,
+                     sumber=utama.sumber, diperbarui=utama.diperbarui, rujukan=rag.rujukan(hasil))
 
     store.init_db(DB())
     sesi.init_db(DB())
@@ -172,7 +210,7 @@ def create_app(test_config=None):
     def jawab(**kw):
         dasar = dict(intent=FALLBACK, skor=0.0, respons="", fallback=False, rute_admin=False,
                      metode="lokal", sumber=None, diperbarui=None, kontak=None,
-                     tombol=[], chat_admin_url=None, sesi_id=None, saran=[])
+                     tombol=[], chat_admin_url=None, sesi_id=None, saran=[], rujukan=[])
         dasar.update(kw)
         return dasar
 
@@ -189,7 +227,8 @@ def create_app(test_config=None):
     @app.get("/api/info")
     def info():
         return jsonify(
-            llm_aktif=llm.aktif(), max_len=app.config["MAX_LEN"], retensi_hari=app.config["RETENSI_HARI"],
+            llm_aktif=llm.aktif(), rag_aktif=retriever is not None, rag_potongan=len(retriever) if retriever else 0,
+            max_len=app.config["MAX_LEN"], retensi_hari=app.config["RETENSI_HARI"],
             idle_detik=app.config["IDLE_DETIK"], tutup_detik=app.config["TUTUP_DETIK"],
             topik=[dict(intent=k, label=v["label"], contoh=v["contoh"][0])
                    for k, v in kb.items() if k not in BUKAN_TOPIK])
@@ -242,7 +281,11 @@ def create_app(test_config=None):
             saran = []
             if intent not in (FALLBACK,) and intent in kb and skor < app.config["AMBANG_YAKIN"]:
                 saran = kandidat_topik(masked, intent)   # tidak cukup yakin: tanya balik
-            if saran:
+            # 3b) RAG: klasifier fallback/ragu -> cari jawaban di knowledge base dan dokumen
+            rag_out = jawab_rag(masked) if (saran or intent == FALLBACK or intent not in kb) else None
+            if rag_out:
+                out, metode = rag_out, rag_out["metode"]
+            elif saran:
                 out = jawab(intent="ragu", skor=round(skor, 4), metode=metode, saran=saran,
                             kontak=app.config["ADMIN_EMAIL"], chat_admin_url=app.config["ADMIN_CHAT_URL"],
                             respons="Saya kurang yakin dengan maksud pertanyaan Anda. Apakah salah satu topik ini "
@@ -276,7 +319,7 @@ def create_app(test_config=None):
         intent, nilai = data.get("intent"), data.get("nilai")
         if nilai not in (1, -1) or isinstance(nilai, bool):
             return jsonify(error="Nilai harus 1 (membantu) atau -1 (kurang membantu)."), 400
-        if intent != FALLBACK and intent not in kb:
+        if intent not in (FALLBACK, "rag") and intent not in kb:
             return jsonify(error="Intent tidak dikenal."), 400
         store.simpan_umpan_balik(DB(), intent, nilai)
         return jsonify(status="ok"), 201

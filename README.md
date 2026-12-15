@@ -224,6 +224,9 @@ $env:IDLE_DETIK=10; $env:TUTUP_DETIK=10; python app.py
 ```
 
 ## 8. Cara memakai
+Tampilan memakai **Tailwind CSS v4**. Hasil build (`static/tailwind.css`) sudah disertakan, jadi menjalankan aplikasi tidak butuh Node. Node hanya perlu bila Anda mengubah tampilan: `npm install`, lalu `npm run build:css` (atau `npm run watch:css` saat mengedit). Sumber gaya ada di `static/src/tailwind.css`; kelas Tailwind dipindai dari `templates/` dan `static/*.js`.
+
+## Halaman
 
 | Alamat | Isi |
 |---|---|
@@ -242,6 +245,15 @@ Contoh pertanyaan untuk dicoba:
 | `keluarga saya terkena musibah` | Tidak dijawab bot; tombol Chat Admin dan Tutup Percakapan |
 
 Tombol **Riwayat** di panel chatbot menampilkan percakapan lama milik browser yang sama, hanya untuk dibaca.
+- Klasifikasi intent (model di `model/`), jawaban dari `intents.json` lengkap dengan `sub_respons` (jawaban khusus bila kata kunci cocok, mis. "KRS belum di-ACC"), tautan **Sumber** (selalu ke `https://informatika.ft.unp.ac.id`, bisa diubah lewat `SUMBER_URL` di `.env`), dan tanggal pembaruan.
+- Pertanyaan di luar cakupan: fallback dan arahan ke admin.
+- Pertanyaan sensitif (keuangan, kesehatan, pelecehan): bot tidak menjawab, tampil tombol **Chat Admin** dan **Tutup Percakapan**, isi pesan tidak disimpan.
+- Idle 5 menit: chatbot bertanya "Apakah Anda masih di sini?" dengan tombol Ya, lanjut / Tidak, selesai. Tanpa respons 1 menit, sesi ditutup otomatis.
+- Riwayat percakapan read-only per browser (cookie acak, tanpa login). Sesi yang sudah ditutup terkunci dan tidak bisa dilanjutkan (HTTP 409).
+- Umpan balik jempol di tiap jawaban (hanya intent dan nilai yang disimpan, tanpa teks dan tanpa identitas).
+- Log SQLite dengan masking NIM (10 digit), nomor HP, dan email sebelum disimpan; retensi 30 hari (`RETENSI_HARI`).
+- **RAG** (`chatbot/rag.py`): bila klasifikasi intent fallback atau ragu, pertanyaan dicari ke potongan knowledge base (`intents.json`) dan dokumen di `knowledge/` serta `docs/kebijakan_privasi.md` (TF-IDF kata + n-gram karakter, lokal, tanpa API). Potongan yang lolos ambang dan syarat cakupan kata dijawab dengan kutipan dan blok **Rujukan**; bila tidak ada dasar, alur lama (fallback ke admin) tetap berjalan. Dengan `USE_LLM=1`, LLM merangkum jawaban hanya dari potongan itu dan membalas `TIDAK_CUKUP` bila dokumen tidak memuatnya. Pertanyaan yang sudah yakin dikenali tetap dijawab dari `intents.json` seperti sebelumnya. Tambahkan dokumen `.md`/`.txt` ke `knowledge/` lalu restart aplikasi.
+- Integrasi API LLM opsional (`USE_LLM=1`): memilih intent bila model lokal fallback dan merangkum jawaban RAG (teks yang dikirim sudah dimasking); bila gagal, jawaban lokal tetap berjalan. API key hanya di `.env`.
 
 ## 9. Referensi API
 
@@ -260,6 +272,12 @@ Semua respons berformat JSON.
 | `GET /riwayat` | Daftar riwayat milik browser ini |
 | `GET /riwayat/<id>` | Isi satu riwayat (hanya baca) |
 | `POST /umpan-balik` | Rating jawaban: `{"intent": "krs", "nilai": 1}` (1 membantu, -1 kurang) |
+| `POST /sesi/lanjut`, `/sesi/tutup`, `/sesi/baru` | Tombol Ya lanjut, Tutup, dan mulai percakapan baru |
+| `GET /riwayat`, `GET /riwayat/<id>` | Riwayat read-only milik browser ini |
+| `POST /umpan-balik` | `{"intent": "krs", "nilai": 1}` (1 membantu, -1 kurang) |
+| `GET /api/info` | Daftar topik dan pengaturan (termasuk `rag_aktif`, `rag_potongan`) |
+
+Respons `/chat` kini punya `rujukan` (daftar potongan yang dipakai) dan `metode` bernilai `lokal`, `llm`, `rag`, atau `rag-llm`.
 
 ### Contoh `POST /chat`
 
@@ -290,6 +308,15 @@ Nilai `intent` khusus:
 | `fallback` | Di luar cakupan; `rute_admin` bernilai `true` |
 | `ragu` | Skor rendah; `saran` berisi hingga tiga topik terdekat |
 | `sensitif` | Topik sensitif; `tombol` berisi `chat_admin` dan `tutup` |
+| `app.py` | Aplikasi Flask |
+| `chatbot/` | `rag.py` (indeks dan pencarian dokumen), `nlu.py` (pembungkus model), `sesi.py` (sesi, idle, riwayat, retensi), `store.py` (log dan umpan balik), `privacy.py` (masking), `safety.py` (topik sensitif), `llm.py` (LLM opsional) |
+| `model/` | Pipeline klasifikasi, preprocessing, evaluasi |
+| `intents.json`, `uji.csv` | Knowledge base dan data uji |
+| `reports/config.json` | Model dan ambang yang dipakai aplikasi |
+| `knowledge/` | Dokumen tambahan untuk RAG |
+| `templates/`, `static/` | Antarmuka: `base.html` + halaman, `ui.js` (pembangun elemen), `src/tailwind.css` (sumber), `tailwind.css` (hasil build) |
+| `tests/` | 51 tes (termasuk `test_rag.py`): skenario panduan, sesi dan idle, riwayat, privasi, portal, spesifikasi data |
+| `docs/` | Model card, kebijakan privasi, laporan pengujian |
 
 Kode status: `400` pesan kosong atau lebih dari 500 karakter, `404` sesi bukan milik browser ini, `409` sesi sudah ditutup (tidak bisa dilanjutkan).
 

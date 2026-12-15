@@ -37,3 +37,6 @@ desktop.ini
 *.tmp
 *.bak
 *.swp
+
+# Node (hanya untuk build Tailwind)
+node_modules/

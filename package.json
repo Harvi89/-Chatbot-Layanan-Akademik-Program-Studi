@@ -1,0 +1,13 @@
+{
+  "name": "chatbot-layanan-akademik-ui",
+  "private": true,
+  "description": "Build Tailwind CSS untuk antarmuka chatbot. Hasil build (static/tailwind.css) sudah disertakan, jadi Node hanya perlu bila mengubah tampilan.",
+  "scripts": {
+    "build:css": "tailwindcss -i static/src/tailwind.css -o static/tailwind.css --minify",
+    "watch:css": "tailwindcss -i static/src/tailwind.css -o static/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

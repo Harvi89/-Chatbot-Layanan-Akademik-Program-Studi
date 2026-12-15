@@ -46,13 +46,14 @@
     info.topik.forEach((t) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "tile";
+      b.className = "flex cursor-pointer flex-col gap-1 rounded-[20px] border border-(--tc)/30 bg-(--tc)/10 p-4 text-left text-ink transition hover:-translate-y-1.25 hover:-rotate-[.6deg] hover:bg-(--tc)/20 hover:shadow-xl hover:shadow-(--tc)/30";
       b.style.setProperty("--tc", warna[t.intent] || "#7c8cff");
       const ikon = (window.IKON_TOPIK || {})[t.intent] || "i-chat";
-      const ti = document.createElement("span"); ti.className = "ti";
+      const ti = document.createElement("span");
+      ti.className = "mb-2 grid size-10 place-items-center rounded-[13px] bg-(--tc) text-white shadow-lg shadow-(--tc)/45";
       ti.innerHTML = '<svg class="ic"><use href="#' + ikon + '"/></svg>';
-      const j = document.createElement("strong"); j.textContent = t.label;
-      const c = document.createElement("span"); c.className = "cth"; c.textContent = "\u201C" + t.contoh + "\u201D";
+      const j = document.createElement("strong"); j.className = "text-[15px]"; j.textContent = t.label;
+      const c = document.createElement("span"); c.className = "text-[12.5px] text-muted"; c.textContent = "\u201C" + t.contoh + "\u201D";
       b.append(ti, j, c);
       b.addEventListener("click", () => { buka(); window.dispatchEvent(new CustomEvent("tanya", { detail: t.contoh })); });
       tiles.appendChild(b);
@@ -69,12 +70,8 @@
   const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 
   function bubble(kelas, teks) {
-    const m = document.createElement("div");
-    m.className = "msg " + kelas;
-    const b = document.createElement("div");
-    b.className = "bubble";
-    b.textContent = teks || "";
-    m.appendChild(b);
+    const { m, b } = UI.pesan(kelas, teks || "");
+    if (kelas.includes("typing")) UI.titikMengetik(b);
     demo.appendChild(m);
     return { m, b };
   }
@@ -85,21 +82,17 @@
       const s = contoh[i++ % contoh.length];
       demo.innerHTML = "";
       const u = bubble("user", "");
-      u.b.classList.add("caret");
+      u.b.classList.add(..."after:ml-0.5 after:inline-block after:h-[1em] after:w-0.5 after:animate-kedip after:bg-current after:align-[-2px] after:content-['']".split(" "));
       for (const ch of s.q) { u.b.textContent += ch; await tidur(42); }
-      u.b.classList.remove("caret");
+      u.b.classList.remove(..."after:ml-0.5 after:inline-block after:h-[1em] after:w-0.5 after:animate-kedip after:bg-current after:align-[-2px] after:content-['']".split(" "));
       await tidur(300);
       const bt = bubble("bot typing", "");
-      bt.b.innerHTML = "<span></span><span></span><span></span>";
       await tidur(900);
       bt.m.remove();
       const r = bubble(s.tag ? "bot" : "bot route", s.a);
       if (s.tag) {
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        const t = document.createElement("span");
-        t.className = "topic-tag"; t.textContent = s.tag; t.style.setProperty("--tc", s.warna);
-        meta.appendChild(t);
+        const meta = UI.wadahMeta();
+        meta.appendChild(UI.tagTopik(s.tag, s.warna));
         r.m.appendChild(meta);
       }
       await tidur(3600);
