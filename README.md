@@ -1,6 +1,6 @@
 # Chatbot Layanan Akademik Program Studi S1 Informatika UNP
 
-Chatbot web yang menjawab pertanyaan rutin mahasiswa seputar layanan akademik prodi (jadwal, KRS, UKT, cuti, skripsi, beasiswa, transkrip, wisuda, magang/PKL, surat aktif kuliah, perwalian) dari informasi resmi, mengenali pertanyaan di luar cakupan, mengalihkan kasus sensitif ke manusia, dan tidak menyimpan data pribadi mahasiswa.
+Chatbot web yang menjawab pertanyaan rutin mahasiswa seputar layanan akademik prodi (jadwal, KRS, UKT, cuti, skripsi, beasiswa, transkrip, wisuda, magang/PKL, surat aktif kuliah, perwalian) dari informasi resmi, mengenali pertanyaan di luar cakupan, mengalihkan kasus sensitif ke manusia, dan tidak menyimpan data pribadi mahasiswa. Pertanyaan yang tidak tertangani klasifikasi intent dicari ke dokumen resmi prodi dengan **RAG** (Retrieval-Augmented Generation).
 
 Proyek Kelompok 3, mata kuliah **Artificial Intelligence**, S1 Informatika, Fakultas Teknik, Universitas Negeri Padang. Dosen pengampu: Dr. Yeka Hendriyani, S.Kom., M.Kom. Jalur topik B: chatbot layanan (klasifikasi intent).
 
@@ -16,13 +16,15 @@ Proyek Kelompok 3, mata kuliah **Artificial Intelligence**, S1 Informatika, Faku
 8. [Cara memakai](#8-cara-memakai)
 9. [Referensi API](#9-referensi-api)
 10. [Model NLP](#10-model-nlp)
-11. [Data](#11-data)
-12. [Privasi dan etika](#12-privasi-dan-etika)
-13. [Pengujian](#13-pengujian)
-14. [Alur kerja Git tim](#14-alur-kerja-git-tim)
-15. [Pembagian peran](#15-pembagian-peran)
-16. [Keterbatasan dan pengembangan lanjutan](#16-keterbatasan-dan-pengembangan-lanjutan)
-17. [Pemecahan masalah](#17-pemecahan-masalah)
+11. [RAG: pencarian dokumen](#11-rag-pencarian-dokumen)
+12. [Data](#12-data)
+13. [Privasi dan etika](#13-privasi-dan-etika)
+14. [Pengujian](#14-pengujian)
+15. [Tampilan dengan Tailwind CSS](#15-tampilan-dengan-tailwind-css)
+16. [Alur kerja Git tim](#16-alur-kerja-git-tim)
+17. [Pembagian peran](#17-pembagian-peran)
+18. [Keterbatasan dan pengembangan lanjutan](#18-keterbatasan-dan-pengembangan-lanjutan)
+19. [Pemecahan masalah](#19-pemecahan-masalah)
 
 ---
 
@@ -34,6 +36,7 @@ Tantangan utamanya:
 
 - **Bahasa mahasiswa.** Singkatan, salah ketik, dan bahasa santai ("min krs ku blm di acc pa").
 - **Pertanyaan di luar cakupan.** Jawaban yang salah lebih buruk daripada mengaku belum paham, jadi chatbot harus berani memakai *fallback*.
+- **Pertanyaan di luar contoh latih.** Mahasiswa bertanya dengan kalimat yang tidak mirip contoh di `intents.json`, padahal jawabannya ada di dokumen prodi. RAG mencari jawabannya di dokumen itu.
 - **Privasi.** NIM dan data pribadi lain tidak boleh tersimpan di log.
 
 Pertanyaan penelitian: bagaimana membangun chatbot yang menjawab dengan benar, mengenali pertanyaan di luar cakupan, dan tidak menyimpan data pribadi.
@@ -44,12 +47,13 @@ Pertanyaan penelitian: bagaimana membangun chatbot yang menjawab dengan benar, m
 - Klasifikasi intent untuk 12 topik akademik ditambah salam dan terima kasih.
 - Jawaban dari `intents.json` yang diverifikasi, lengkap dengan tautan **Sumber** dan tanggal pembaruan.
 - `sub_respons`: jawaban khusus bila kata kunci cocok (mis. "KRS belum di-ACC" mendapat jawaban yang berbeda dari "cara isi KRS").
+- **RAG:** bila klasifikasi fallback atau ragu, chatbot mencari potongan jawaban di `intents.json` dan dokumen di folder `knowledge/`. Jawaban disertai blok **Rujukan** (potongan yang dipakai, bisa dibuka di chat). Bila tidak ada dasar yang cukup kuat, RAG tidak menjawab.
 - **Fallback** untuk pertanyaan di luar cakupan, dengan arahan ke admin prodi.
-- **Zona ragu:** bila skor model rendah, chatbot tidak menebak. Ia bertanya balik dengan tiga tombol topik terdekat dan tombol Hubungi admin.
+- **Zona ragu:** bila skor model rendah dan RAG tidak menemukan dokumen yang cocok, chatbot tidak menebak. Ia bertanya balik dengan tiga tombol topik terdekat dan tombol Hubungi admin.
 - Umpan balik jempol di tiap jawaban (hanya intent dan nilai yang disimpan).
 
 **Keamanan dan privasi**
-- **Pertanyaan sensitif** (keuangan pribadi, kesehatan, pelecehan, musibah keluarga) tidak dijawab bot. Muncul tombol **Chat Admin** dan **Tutup Percakapan**, dan isi pesannya tidak disimpan.
+- **Pertanyaan sensitif** (keuangan pribadi, kesehatan, pelecehan, musibah keluarga) tidak dijawab bot. Muncul tombol **Chat Admin** dan **Tutup Percakapan**, dan isi pesannya tidak disimpan. Pesan sensitif tidak pernah masuk ke RAG.
 - **Masking** NIM (10 digit), nomor HP, dan email sebelum log disimpan.
 - Pengguna diberi tahu sejak awal bahwa ia berbicara dengan chatbot, bukan admin.
 - Retensi log dan riwayat 30 hari, dihapus otomatis.
@@ -62,11 +66,11 @@ Pertanyaan penelitian: bagaimana membangun chatbot yang menjawab dengan benar, m
 
 **Antarmuka**
 - Portal akademik statis tanpa login (jadwal, KRS, KHS, UKT, kalender, kontak) dengan tombol **Chatbot FAQ**.
-- Tema terang berwarna, mode gelap opsional, dan tampilan responsif untuk ponsel.
+- Seluruh tampilan memakai **Tailwind CSS v4**. Tema terang berwarna, mode gelap opsional, dan tampilan responsif untuk ponsel.
 - Chatbot layar penuh di `/chatbot`.
 
 **Opsional**
-- Integrasi API LLM yang hanya memilih intent bila model lokal fallback. Bila API gagal, chatbot lokal tetap menjawab.
+- Integrasi API LLM: memilih intent bila model lokal fallback, dan merangkum jawaban RAG hanya dari potongan dokumen yang ditemukan. Bila API gagal, chatbot lokal tetap menjawab.
 
 ## 3. Arsitektur
 
@@ -83,12 +87,17 @@ flowchart TD
     E -- ya --> E1[Bot tidak menjawab: tombol Chat Admin dan Tutup, pesan tidak disimpan]
     E -- tidak --> F[Klasifikasi intent M3]
     F --> G{Skor}
-    G -- di bawah ambang fallback --> H[Fallback + arahan ke admin]
-    G -- antara ambang fallback dan AMBANG_YAKIN --> I[Zona ragu: tanya balik dengan 3 topik]
     G -- di atas AMBANG_YAKIN --> J[Jawaban dari intents.json + Sumber]
+    G -- di bawah ambang fallback --> R1{RAG menemukan dokumen yang cocok?}
+    G -- antara ambang fallback dan AMBANG_YAKIN --> R2{RAG menemukan dokumen yang cocok?}
+    R1 -- ya --> S[Jawaban dari dokumen + Rujukan]
+    R2 -- ya --> S
+    R1 -- tidak --> H[Fallback + arahan ke admin]
+    R2 -- tidak --> I[Zona ragu: tanya balik dengan 3 topik]
     H --> K[Catat ke log dan riwayat]
     I --> K
     J --> K
+    S --> K
     E1 --> K
 ```
 
@@ -112,9 +121,11 @@ Waktu idle dihitung **di server**, jadi tetap benar walau tab browser tertidur a
 | Bagian | Teknologi |
 |---|---|
 | Backend | Python 3.10+, Flask |
-| NLP | scikit-learn (TF-IDF, Logistic Regression, cosine similarity), pandas, numpy |
+| NLP | scikit-learn (TF-IDF, Logistic Regression, cosine similarity), scipy, pandas, numpy |
+| RAG | TF-IDF kata dan n-gram karakter + cosine similarity (lokal, tanpa API) |
 | Penyimpanan | SQLite (log, sesi, riwayat, umpan balik) |
-| Antarmuka | HTML, CSS, JavaScript murni (tanpa framework), Google Fonts (Bricolage Grotesque dan Plus Jakarta Sans) |
+| Antarmuka | HTML, Tailwind CSS v4, JavaScript murni (tanpa framework), Google Fonts (Bricolage Grotesque dan Plus Jakarta Sans) |
+| Build CSS | Tailwind CLI lewat npm (hanya saat mengubah tampilan; hasil build sudah disertakan) |
 | LLM (opsional) | Anthropic Messages API lewat `urllib`, tanpa SDK tambahan |
 | Tes | `unittest` |
 
@@ -122,19 +133,22 @@ Waktu idle dihitung **di server**, jadi tetap benar walau tab browser tertidur a
 
 ```
 .
-├── app.py                  # Aplikasi Flask: halaman, /chat, sesi, riwayat, umpan balik
+├── app.py                  # Aplikasi Flask: halaman, /chat, RAG, sesi, riwayat, umpan balik
 ├── intents.json            # Knowledge base: contoh latih, respons, sub_respons, sumber
 ├── uji.csv                 # Data uji berlabel (kolom: kalimat, intent, penulis)
 ├── requirements.txt
+├── package.json            # Skrip build Tailwind (opsional)
 ├── .env.example            # Contoh konfigurasi (salin menjadi .env)
 ├── chatbot/
 │   ├── nlu.py              # Pembungkus model untuk aplikasi
+│   ├── rag.py              # RAG: pemecahan dokumen, indeks TF-IDF, pencarian, jawaban ekstraktif
 │   ├── sesi.py             # Sesi, idle, auto-tutup, riwayat, retensi
 │   ├── store.py            # Log SQLite dan umpan balik
 │   ├── privacy.py          # Masking NIM, nomor HP, email
 │   ├── safety.py           # Deteksi topik sensitif dan responsnya
-│   ├── llm.py              # Integrasi LLM opsional dengan fallback
+│   ├── llm.py              # Integrasi LLM opsional (pilih intent, rangkum jawaban RAG)
 │   └── config.py           # Pemuat .env
+├── knowledge/              # Dokumen resmi tambahan untuk RAG (.md / .txt)
 ├── model/
 │   ├── pipeline.py         # ChatbotIntentModel (M0 sampai M3)
 │   ├── preprocessing.py    # Pembersihan teks dan normalisasi singkatan
@@ -142,15 +156,18 @@ Waktu idle dihitung **di server**, jadi tetap benar walau tab browser tertidur a
 │   └── config.json         # Konfigurasi model hasil eksperimen
 ├── reports/config.json     # Model dan ambang yang dipakai aplikasi
 ├── notebooks/              # Notebook eksperimen model
-├── templates/              # portal.html, index.html
-├── static/                 # style.css, portal.css, app.js, portal.js, tema.js, topik.js
-├── tests/                  # 43 tes otomatis
+├── templates/              # base.html, index.html, portal.html, _komponen.html, _ikon.html
+├── static/
+│   ├── src/tailwind.css    # Sumber gaya Tailwind (token warna, animasi)
+│   ├── tailwind.css        # Hasil build (ikut di repository)
+│   └── ui.js, app.js, portal.js, tema.js, topik.js
+├── tests/                  # 51 tes otomatis
 └── docs/                   # model_card, kebijakan_privasi, hasil_pengujian
 ```
 
 ## 6. Instalasi dan menjalankan
 
-**Prasyarat:** Python 3.10 atau lebih baru dan Git.
+**Prasyarat:** Python 3.10 atau lebih baru dan Git. Node.js hanya perlu bila Anda mengubah tampilan (lihat [bagian 15](#15-tampilan-dengan-tailwind-css)).
 
 ### Windows (PowerShell)
 
@@ -190,7 +207,7 @@ python app.py
 
 Buka **http://127.0.0.1:5000**.
 
-Database `logs.db` dibuat otomatis saat aplikasi pertama kali berjalan.
+Database `logs.db` dibuat otomatis saat aplikasi pertama kali berjalan. Indeks RAG dibangun di memori setiap aplikasi dimulai (sekitar seratus potongan, selesai dalam hitungan detik).
 
 ## 7. Konfigurasi
 
@@ -207,7 +224,12 @@ Semua pengaturan bersifat opsional dan dibaca dari file `.env` (atau variabel li
 | `IDLE_DETIK` | `300` | Detik tanpa pesan sebelum chatbot bertanya "masih di sini?" |
 | `TUTUP_DETIK` | `60` | Detik tanpa respons sebelum sesi ditutup otomatis |
 | `AMBANG_YAKIN` | `0.40` | Skor di bawah nilai ini (tetapi di atas ambang fallback) memicu zona ragu |
-| `USE_LLM` | `0` | `1` = aktifkan LLM sebagai pemilih intent cadangan |
+| `RAG_AKTIF` | `1` | `0` = matikan RAG (alur kembali seperti sebelum RAG) |
+| `RAG_AMBANG` | `0.12` | Skor kemiripan minimum sebuah potongan dokumen |
+| `RAG_CAKUPAN` | `0.58` | Minimal porsi kata penting pertanyaan yang harus ada di potongan. Naikkan bila RAG terlalu sering menjawab di luar topik, turunkan bila terlalu sering menolak |
+| `RAG_TOP_K` | `3` | Jumlah potongan yang diambil per pertanyaan |
+| `RAG_DOKUMEN` | `knowledge,docs/kebijakan_privasi.md` | Berkas atau folder `.md`/`.txt` yang diindeks, dipisah koma |
+| `USE_LLM` | `0` | `1` = aktifkan LLM (pemilih intent cadangan dan perangkum jawaban RAG) |
 | `ANTHROPIC_API_KEY` | kosong | API key (hanya di `.env`) |
 | `LLM_MODEL` | `claude-haiku-5-5` | Model yang dipakai |
 | `LLM_TIMEOUT` | `8` | Batas waktu panggilan LLM, dalam detik |
@@ -224,9 +246,8 @@ $env:IDLE_DETIK=10; $env:TUTUP_DETIK=10; python app.py
 ```
 
 ## 8. Cara memakai
-Tampilan memakai **Tailwind CSS v4**. Hasil build (`static/tailwind.css`) sudah disertakan, jadi menjalankan aplikasi tidak butuh Node. Node hanya perlu bila Anda mengubah tampilan: `npm install`, lalu `npm run build:css` (atau `npm run watch:css` saat mengedit). Sumber gaya ada di `static/src/tailwind.css`; kelas Tailwind dipindai dari `templates/` dan `static/*.js`.
 
-## Halaman
+### Halaman
 
 | Alamat | Isi |
 |---|---|
@@ -239,21 +260,25 @@ Contoh pertanyaan untuk dicoba:
 |---|---|
 | `bagaimana cara mengisi krs` | Intent KRS, jawaban resmi dengan Sumber |
 | `min krs ku blm di acc pa` | Intent KRS, jawaban khusus KRS belum di-ACC |
+| `berapa lama data percakapan saya disimpan` | Dijawab RAG dari `docs/kebijakan_privasi.md`, dengan blok Rujukan |
 | `rekomendasi warung bakso` | Fallback dan arahan ke admin |
-| `cuaca hari ini bagaimana` | Zona ragu: chatbot bertanya balik dengan pilihan topik |
+| `cuaca hari ini bagaimana` | Zona ragu atau fallback; chatbot tidak mengarang jawaban |
 | `nilai saya 2310001234 belum keluar` | Dijawab, NIM tersimpan di log sebagai `********` |
 | `keluarga saya terkena musibah` | Tidak dijawab bot; tombol Chat Admin dan Tutup Percakapan |
 
 Tombol **Riwayat** di panel chatbot menampilkan percakapan lama milik browser yang sama, hanya untuk dibaca.
+
+### Ringkasan perilaku
+
 - Klasifikasi intent (model di `model/`), jawaban dari `intents.json` lengkap dengan `sub_respons` (jawaban khusus bila kata kunci cocok, mis. "KRS belum di-ACC"), tautan **Sumber** (selalu ke `https://informatika.ft.unp.ac.id`, bisa diubah lewat `SUMBER_URL` di `.env`), dan tanggal pembaruan.
+- Bila klasifikasi fallback atau ragu, **RAG** mencari jawaban di dokumen. Jawaban RAG ditandai "Dikutip dari dokumen" (atau "Dirangkum AI dari dokumen" bila `USE_LLM=1`) dan memuat blok **Rujukan**.
 - Pertanyaan di luar cakupan: fallback dan arahan ke admin.
 - Pertanyaan sensitif (keuangan, kesehatan, pelecehan): bot tidak menjawab, tampil tombol **Chat Admin** dan **Tutup Percakapan**, isi pesan tidak disimpan.
 - Idle 5 menit: chatbot bertanya "Apakah Anda masih di sini?" dengan tombol Ya, lanjut / Tidak, selesai. Tanpa respons 1 menit, sesi ditutup otomatis.
 - Riwayat percakapan read-only per browser (cookie acak, tanpa login). Sesi yang sudah ditutup terkunci dan tidak bisa dilanjutkan (HTTP 409).
 - Umpan balik jempol di tiap jawaban (hanya intent dan nilai yang disimpan, tanpa teks dan tanpa identitas).
 - Log SQLite dengan masking NIM (10 digit), nomor HP, dan email sebelum disimpan; retensi 30 hari (`RETENSI_HARI`).
-- **RAG** (`chatbot/rag.py`): bila klasifikasi intent fallback atau ragu, pertanyaan dicari ke potongan knowledge base (`intents.json`) dan dokumen di `knowledge/` serta `docs/kebijakan_privasi.md` (TF-IDF kata + n-gram karakter, lokal, tanpa API). Potongan yang lolos ambang dan syarat cakupan kata dijawab dengan kutipan dan blok **Rujukan**; bila tidak ada dasar, alur lama (fallback ke admin) tetap berjalan. Dengan `USE_LLM=1`, LLM merangkum jawaban hanya dari potongan itu dan membalas `TIDAK_CUKUP` bila dokumen tidak memuatnya. Pertanyaan yang sudah yakin dikenali tetap dijawab dari `intents.json` seperti sebelumnya. Tambahkan dokumen `.md`/`.txt` ke `knowledge/` lalu restart aplikasi.
-- Integrasi API LLM opsional (`USE_LLM=1`): memilih intent bila model lokal fallback dan merangkum jawaban RAG (teks yang dikirim sudah dimasking); bila gagal, jawaban lokal tetap berjalan. API key hanya di `.env`.
+- Integrasi API LLM opsional (`USE_LLM=1`): memilih intent bila model lokal fallback dan merangkum jawaban RAG (teks yang dikirim sudah dimasking). Bila gagal, jawaban lokal tetap berjalan. API key hanya di `.env`.
 
 ## 9. Referensi API
 
@@ -263,7 +288,7 @@ Semua respons berformat JSON.
 |---|---|
 | `GET /` | Portal akademik |
 | `GET /chatbot` | Chatbot layar penuh |
-| `GET /api/info` | Daftar topik dan pengaturan (panjang maksimal, idle, retensi) |
+| `GET /api/info` | Daftar topik dan pengaturan (panjang maksimal, idle, retensi, `rag_aktif`, `rag_potongan`) |
 | `POST /chat` | Kirim pertanyaan |
 | `GET /sesi/status?sesi_id=` | Status sesi (server menerapkan aturan idle dan auto-tutup) |
 | `POST /sesi/baru` | Mulai percakapan baru |
@@ -272,12 +297,6 @@ Semua respons berformat JSON.
 | `GET /riwayat` | Daftar riwayat milik browser ini |
 | `GET /riwayat/<id>` | Isi satu riwayat (hanya baca) |
 | `POST /umpan-balik` | Rating jawaban: `{"intent": "krs", "nilai": 1}` (1 membantu, -1 kurang) |
-| `POST /sesi/lanjut`, `/sesi/tutup`, `/sesi/baru` | Tombol Ya lanjut, Tutup, dan mulai percakapan baru |
-| `GET /riwayat`, `GET /riwayat/<id>` | Riwayat read-only milik browser ini |
-| `POST /umpan-balik` | `{"intent": "krs", "nilai": 1}` (1 membantu, -1 kurang) |
-| `GET /api/info` | Daftar topik dan pengaturan (termasuk `rag_aktif`, `rag_potongan`) |
-
-Respons `/chat` kini punya `rujukan` (daftar potongan yang dipakai) dan `metode` bernilai `lokal`, `llm`, `rag`, atau `rag-llm`.
 
 ### Contoh `POST /chat`
 
@@ -297,9 +316,32 @@ curl.exe -X POST http://127.0.0.1:5000/chat -H "Content-Type: application/json" 
   "diperbarui": "2026-12-06",
   "tombol": [],
   "saran": [],
+  "rujukan": [],
   "sesi_id": 1
 }
 ```
+
+Untuk jawaban RAG, `metode` bernilai `rag` (atau `rag-llm`) dan `rujukan` berisi potongan yang dipakai:
+
+```json
+{
+  "intent": "rag",
+  "metode": "rag",
+  "respons": "Data log percakapan disimpan selama 30 hari ...",
+  "rujukan": [
+    {"judul": "Masa Retensi Log dan Riwayat", "cuplikan": "...", "berkas": "kebijakan_privasi.md", "sumber": null, "skor": 0.221}
+  ]
+}
+```
+
+Nilai `metode`:
+
+| `metode` | Arti |
+|---|---|
+| `lokal` | Jawaban dari `intents.json` lewat klasifier lokal |
+| `llm` | Intent dipilih LLM, jawaban tetap dari `intents.json` |
+| `rag` | Jawaban dikutip dari potongan dokumen |
+| `rag-llm` | Jawaban dirangkum LLM hanya dari potongan dokumen |
 
 Nilai `intent` khusus:
 
@@ -308,15 +350,7 @@ Nilai `intent` khusus:
 | `fallback` | Di luar cakupan; `rute_admin` bernilai `true` |
 | `ragu` | Skor rendah; `saran` berisi hingga tiga topik terdekat |
 | `sensitif` | Topik sensitif; `tombol` berisi `chat_admin` dan `tutup` |
-| `app.py` | Aplikasi Flask |
-| `chatbot/` | `rag.py` (indeks dan pencarian dokumen), `nlu.py` (pembungkus model), `sesi.py` (sesi, idle, riwayat, retensi), `store.py` (log dan umpan balik), `privacy.py` (masking), `safety.py` (topik sensitif), `llm.py` (LLM opsional) |
-| `model/` | Pipeline klasifikasi, preprocessing, evaluasi |
-| `intents.json`, `uji.csv` | Knowledge base dan data uji |
-| `reports/config.json` | Model dan ambang yang dipakai aplikasi |
-| `knowledge/` | Dokumen tambahan untuk RAG |
-| `templates/`, `static/` | Antarmuka: `base.html` + halaman, `ui.js` (pembangun elemen), `src/tailwind.css` (sumber), `tailwind.css` (hasil build) |
-| `tests/` | 51 tes (termasuk `test_rag.py`): skenario panduan, sesi dan idle, riwayat, privasi, portal, spesifikasi data |
-| `docs/` | Model card, kebijakan privasi, laporan pengujian |
+| `rag` | Jawaban RAG yang berasal dari dokumen di luar `intents.json` |
 
 Kode status: `400` pesan kosong atau lebih dari 500 karakter, `404` sesi bukan milik browser ini, `409` sesi sudah ditutup (tidak bisa dilanjutkan).
 
@@ -341,9 +375,9 @@ Model ada di `model/pipeline.py` (`ChatbotIntentModel`) dan dibandingkan dalam e
 
 | Skor model (probabilitas tertinggi) | Perilaku |
 |---|---|
-| di bawah ambang fallback (`reports/config.json`, saat ini 0,16) | Fallback + arahan ke admin |
-| antara ambang fallback dan `AMBANG_YAKIN` (0,40) | Zona ragu: bertanya balik |
-| di atas `AMBANG_YAKIN` | Menjawab dengan yakin |
+| di bawah ambang fallback (`reports/config.json`, saat ini 0,16) | RAG mencari dokumen; bila tidak ada, fallback + arahan ke admin |
+| antara ambang fallback dan `AMBANG_YAKIN` (0,40) | RAG mencari dokumen; bila tidak ada, zona ragu (bertanya balik) |
+| di atas `AMBANG_YAKIN` | Menjawab dengan yakin dari `intents.json` |
 
 Prinsipnya: jawaban salah lebih buruk daripada fallback. Karena itu skor rendah tidak dijawab sebagai tebakan.
 
@@ -355,9 +389,41 @@ Prinsipnya: jawaban salah lebih buruk daripada fallback. Karena itu skor rendah 
 
 Eksperimen lengkap ada di `notebooks/eksperimen_model.ipynb`, dan tabel hasil dicatat di `docs/model_card.md` bagian 4.
 
-> **Catatan jujur tentang ambang.** `AMBANG_YAKIN = 0.40` dipilih setelah melihat sebaran skor pada `uji.csv`, sehingga belum dapat dilaporkan sebagai ambang yang disetel bersih. Sebaiknya disetel ulang memakai data validasi terpisah, dan `uji.csv` dipakai satu kali di akhir.
+> **Catatan jujur tentang ambang.** `AMBANG_YAKIN = 0.40` dipilih setelah melihat sebaran skor pada `uji.csv`, sehingga belum dapat dilaporkan sebagai ambang yang disetel bersih. Sebaiknya disetel ulang memakai data validasi terpisah, dan `uji.csv` dipakai satu kali di akhir. Hal yang sama berlaku untuk `RAG_AMBANG` dan `RAG_CAKUPAN`: nilai bawaan dikalibrasi agar tidak ada kalimat `fallback` di `uji.csv` yang dijawab RAG.
 
-## 11. Data
+## 11. RAG: pencarian dokumen
+
+Kode ada di `chatbot/rag.py`. RAG berjalan sebelum chatbot menyerah dengan fallback atau tanya balik.
+
+**1. Indeks.** Saat aplikasi mulai, sumber berikut dipecah menjadi potongan kecil:
+
+| Sumber | Cara dipecah |
+|---|---|
+| `intents.json` | Tiap jawaban (umum dan `sub_respons`) menjadi satu potongan. Contoh pertanyaan dan kata kunci ikut diindeks agar mudah ditemukan |
+| `knowledge/*.md`, `*.txt` | Dipecah per judul (`#`, `##`), lalu per paragraf atau butir, maksimal sekitar 450 karakter |
+| `docs/kebijakan_privasi.md` | Sama seperti dokumen `knowledge/` |
+
+**2. Pencarian.** Pertanyaan yang sudah dimasking dinormalisasi (singkatan, stopword), lalu dicocokkan ke potongan dengan TF-IDF kata dan n-gram karakter (cosine similarity). Sebuah potongan dipakai hanya bila:
+
+- skornya di atas `RAG_AMBANG`, **dan**
+- paling sedikit `RAG_CAKUPAN` dari bobot kata penting dalam pertanyaan terwakili di potongan itu.
+
+Syarat kedua menahan kecocokan semu: satu kata umum seperti "jadwal" atau "daftar" tidak cukup untuk menjawab pertanyaan di luar topik. Maksimal dua potongan per intent atau berkas, dan `RAG_TOP_K` potongan secara total.
+
+**3. Jawaban.**
+
+| Mode | Perilaku |
+|---|---|
+| Tanpa LLM (bawaan) | Potongan terbaik dikutip apa adanya (ditambah potongan kedua bila hampir sama relevan). Tidak ada teks yang dikarang |
+| `USE_LLM=1` | LLM merangkum jawaban **hanya** dari potongan yang ditemukan, tidak boleh menambah tanggal, angka, atau prosedur. Bila konteks tidak memuat jawabannya, LLM membalas `TIDAK_CUKUP` dan chatbot kembali ke fallback. Bila API gagal, dipakai jawaban kutipan |
+
+Pesan yang dikirim ke LLM sudah dimasking, dan pesan sensitif tidak pernah sampai ke tahap ini.
+
+**Menambah dokumen.** Taruh dokumen resmi berformat `.md` atau `.txt` di `knowledge/`, lalu restart aplikasi. Pakai judul per topik dan tulis satu fakta lengkap per paragraf. Salin `knowledge/TEMPLATE_DOKUMEN_BARU.md.contoh` sebagai kerangka. Berkas `README.md` di folder itu tidak diindeks. Sumber lain bisa ditambahkan lewat `RAG_DOKUMEN`.
+
+Dokumen bawaan di `knowledge/` disusun ulang dari `intents.json`, jadi belum menambah informasi baru. Cakupan RAG baru bertambah bila diisi dokumen resmi prodi yang belum ada di `intents.json` (mis. SOP skripsi lengkap, kalender akademik, buku panduan PKL).
+
+## 12. Data
 
 ### `intents.json`
 
@@ -379,12 +445,16 @@ Setiap intent berisi:
 ```
 
 - Minimal 8 contoh latih per intent; minimal 12 intent.
-- Intent `sensitif` berisi contoh dan respons untuk kasus pribadi, tetapi **tidak dipakai melatih** model. Deteksinya lewat kata kunci di `chatbot/safety.py`.
+- Intent `sensitif` berisi contoh dan respons untuk kasus pribadi, tetapi **tidak dipakai melatih** model dan tidak diindeks RAG. Deteksinya lewat kata kunci di `chatbot/safety.py`.
 - Nilai `-` pada `sumber` atau `diperbarui` berarti tidak ada (mis. salam).
 
 ### `uji.csv`
 
 Kolom: `kalimat`, `intent`, `penulis`. Saat ini 75 kalimat dari 12 penulis, 12 di antaranya berlabel `fallback`. Penulis kalimat uji berbeda dari penulis data latih, dan tidak boleh ada kalimat yang sama dengan data latih (dicek otomatis oleh `tests/test_data.py`).
+
+### `knowledge/`
+
+Dokumen tambahan untuk RAG (lihat [bagian 11](#11-rag-pencarian-dokumen)). Isinya perlu diverifikasi oleh Data Engineer terhadap sumber resmi sebelum dipakai nyata.
 
 ### Menambah intent baru
 
@@ -393,36 +463,38 @@ Kolom: `kalimat`, `intent`, `penulis`. Saat ini 75 kalimat dari 12 penulis, 12 d
 3. (Opsional) tambahkan nama tampilan di `LABEL_TOPIK` pada `app.py`, serta warna dan ikon di `static/topik.js`.
 4. Jalankan `python -m unittest discover -s tests -t .`
 
-## 12. Privasi dan etika
+## 13. Privasi dan etika
 
 | Prinsip | Penerapan |
 |---|---|
 | Transparansi | Pemberitahuan "Anda sedang berbicara dengan chatbot, bukan admin" tampil di awal dan permanen di panel |
-| Jawaban dari sumber resmi | Jawaban dikutip dari `intents.json`, bukan dikarang; setiap jawaban punya tautan Sumber |
+| Jawaban dari sumber resmi | Jawaban dikutip dari `intents.json` atau dokumen di `knowledge/`, bukan dikarang; jawaban RAG menampilkan Rujukan, jawaban lain punya tautan Sumber |
+| Tidak mengarang | RAG menolak menjawab bila dokumen tidak cukup mendukung; LLM dibatasi pada konteks dan boleh menjawab `TIDAK_CUKUP` |
 | Minimisasi data | Log hanya memuat waktu, intent, skor, dan pesan yang sudah dimasking |
 | Masking | NIM (10 digit), nomor HP, dan email diganti `********` sebelum diproses, disimpan, atau dikirim ke pihak ketiga |
 | Identifikasi tanpa login | Cookie acak `bid` (HttpOnly, SameSite=Lax); database hanya menyimpan hash SHA-256-nya |
 | Retensi | Log, riwayat, dan umpan balik dihapus otomatis setelah 30 hari |
-| Kasus sensitif | Tidak dijawab bot, dirutekan ke manusia, dan teks pesan tidak disimpan |
-| Pihak ketiga | LLM opsional dan mati secara bawaan; bila aktif, hanya pesan yang sudah dimasking yang dikirim, dan halaman chatbot memberi tahu pengguna |
+| Kasus sensitif | Tidak dijawab bot, tidak masuk RAG atau LLM, dirutekan ke manusia, dan teks pesan tidak disimpan |
+| Pihak ketiga | LLM opsional dan mati secara bawaan; bila aktif, hanya pesan yang sudah dimasking dan potongan dokumen yang dikirim, dan halaman chatbot memberi tahu pengguna |
 | Rahasia | API key hanya di `.env`; `.env` dan `logs.db` masuk `.gitignore` |
 
 Rincian lengkap ada di `docs/kebijakan_privasi.md`.
 
-## 13. Pengujian
+## 14. Pengujian
 
 ```powershell
 python -m unittest discover -s tests -t .
 ```
 
-Hasil yang diharapkan: **43 tes, semuanya OK.**
+Hasil yang diharapkan: **51 tes, semuanya OK.**
 
-| Berkas | Cakupan |
-|---|---|
-| `tests/test_app.py` | Enam skenario panduan, `sub_respons`, tautan Sumber, zona ragu, umpan balik, masking, topik sensitif |
-| `tests/test_sesi.py` | Idle 5 menit, auto-tutup, "Ya, lanjut", sesi terkunci, riwayat per browser, retensi |
-| `tests/test_portal.py` | Portal terbuka tanpa login, tombol Chatbot FAQ, pemberitahuan chatbot |
-| `tests/test_data.py` | Spesifikasi data (intent, contoh, kalimat uji, penulis) dan pencegahan kebocoran data |
+| Berkas | Jumlah | Cakupan |
+|---|---|---|
+| `tests/test_app.py` | 18 | Enam skenario panduan, `sub_respons`, tautan Sumber, zona ragu, umpan balik, masking, topik sensitif |
+| `tests/test_sesi.py` | 13 | Idle 5 menit, auto-tutup, "Ya, lanjut", sesi terkunci, riwayat per browser, retensi |
+| `tests/test_rag.py` | 14 | Pemecahan dokumen, pencarian, penolakan di luar topik, kalimat `fallback` di `uji.csv` tidak pernah dijawab RAG, jawaban dengan Rujukan, mode LLM dan kegagalannya, RAG dimatikan |
+| `tests/test_portal.py` | 3 | Portal terbuka tanpa login, tombol Chatbot FAQ, pemberitahuan chatbot |
+| `tests/test_data.py` | 3 | Spesifikasi data (intent, contoh, kalimat uji, penulis) dan pencegahan kebocoran data |
 
 Enam skenario uji aplikasi dari panduan:
 
@@ -437,10 +509,36 @@ Enam skenario uji aplikasi dari panduan:
 
 Laporan pengujian manual dan uji coba lima pengguna dicatat di `docs/hasil_pengujian.md`.
 
-## 14. Alur kerja Git tim
+## 15. Tampilan dengan Tailwind CSS
+
+Seluruh antarmuka memakai **Tailwind CSS v4**. Berkas `static/tailwind.css` adalah hasil build dan sudah ada di repository, sehingga **menjalankan aplikasi tidak membutuhkan Node.js**.
+
+Node.js hanya diperlukan bila Anda mengubah tampilan:
+
+```powershell
+npm install
+npm run build:css      # sekali build (minify)
+npm run watch:css      # otomatis build saat berkas diubah
+```
+
+| Berkas | Isi |
+|---|---|
+| `static/src/tailwind.css` | Sumber: token warna terang/gelap, font, animasi |
+| `static/tailwind.css` | Hasil build, jangan diedit tangan |
+| `templates/base.html` | Kerangka bersama (font, tema, skrip) |
+| `templates/_komponen.html` | Kotak tulis pesan dan tombol mode gelap yang dipakai ulang |
+| `static/ui.js` | Pembangun elemen chat (gelembung, tag topik, meter, blok Rujukan) |
+
+Catatan:
+
+- Kelas Tailwind dipindai dari `templates/` dan `static/*.js`. Karena pesan chat dibuat lewat JavaScript, **tulis nama kelas utuh** di berkas `.js` (jangan disusun dari potongan string) dan jalankan `npm run build:css` setelah menambah kelas baru.
+- Warna memakai token (`bg-page`, `bg-card`, `text-ink`, `text-muted`, `border-line`, `from-brand`, dan seterusnya) yang otomatis berganti saat mode gelap aktif. `static/tema.js` memasang `data-tema="dark"` pada `<html>`.
+- Warna tiap topik diberikan lewat variabel CSS `--tc` dan dipakai dengan `bg-(--tc)/15`, `text-(--tc)`, dan sejenisnya.
+
+## 16. Alur kerja Git tim
 
 - Kerjakan di branch sendiri, lalu gabungkan ke `main` lewat Pull Request.
-- Jangan commit `.env`, `logs.db`, `.venv`, atau `__pycache__` (sudah diabaikan oleh `.gitignore`).
+- Jangan commit `.env`, `logs.db`, `.venv`, `node_modules`, atau `__pycache__` (sudah diabaikan oleh `.gitignore`).
 - Sebelum commit, periksa isinya dengan `git status` dan `git diff --cached --name-only`.
 - Tiap anggota wajib memiliki commit, kartu Kanban, dan entri logbook.
 
@@ -451,34 +549,37 @@ git commit -m "Pesan commit yang jelas"
 git push -u origin nama-branch
 ```
 
-## 15. Pembagian peran
+## 17. Pembagian peran
 
 | Peran | Anggota | Tanggung jawab di repository |
 |---|---|---|
 | Ketua / PM | Ichsan | Project Charter, Kanban, laporan teknis, README |
-| Data Engineer | Ragil | `intents.json`, `uji.csv`, verifikasi sumber, kata kunci sensitif (`chatbot/safety.py`) |
-| Model Engineer | Aurum | `model/`, evaluasi, ambang, analisis kesalahan |
-| App / Integration Engineer | Harviansyah | `app.py`, `templates/`, `static/`, sesi, log SQLite dengan masking, integrasi LLM opsional |
+| Data Engineer | Ragil | `intents.json`, `uji.csv`, `knowledge/`, verifikasi sumber, kata kunci sensitif (`chatbot/safety.py`) |
+| Model Engineer | Aurum | `model/`, `chatbot/rag.py` (ambang RAG), evaluasi, ambang, analisis kesalahan |
+| App / Integration Engineer | Harviansyah | `app.py`, `templates/`, `static/` (Tailwind), sesi, log SQLite dengan masking, integrasi LLM opsional |
 | QA & Ethics Officer | Hanifa | `tests/`, `docs/` (model card, kebijakan privasi, hasil pengujian) |
 
-## 16. Keterbatasan dan pengembangan lanjutan
+## 18. Keterbatasan dan pengembangan lanjutan
 
 **Keterbatasan**
 - Chatbot tidak terhubung ke SIAKAD, sehingga tidak bisa menampilkan nilai pribadi atau mengisi KRS.
 - Satu pertanyaan dipetakan ke satu intent; pertanyaan majemuk hanya dijawab untuk intent dengan skor tertinggi.
 - Fokus pada bahasa Indonesia ragam baku dan santai; bahasa daerah dan campuran bahasa asing belum diuji.
 - Jadwal, KRS, dan KHS di portal adalah data contoh.
-- Kualitas jawaban bergantung pada `intents.json`; tanggal pembaruan dan sumber perlu dijaga oleh Data Engineer.
-- Ambang perlu disetel ulang bila data latih atau data uji berubah.
+- Kualitas jawaban bergantung pada `intents.json` dan dokumen di `knowledge/`; tanggal pembaruan dan sumber perlu dijaga oleh Data Engineer.
+- Ambang perlu disetel ulang bila data latih, data uji, atau dokumen berubah.
+- Pencarian RAG berbasis kecocokan kata (TF-IDF), bukan makna. Pertanyaan yang memakai sinonim yang tidak ada di dokumen bisa tidak ditemukan, dan itu dijawab fallback, bukan jawaban keliru.
+- Dokumen bawaan di `knowledge/` berasal dari `intents.json`, belum dari dokumen resmi baru.
 
 **Pengembangan lanjutan**
-- Pencarian dokumen resmi (retrieval-only, tanpa LLM yang menulis ulang) yang ditampilkan di zona ragu.
+- Pencarian berbasis embedding (makna) untuk RAG, dengan evaluasi terhadap pencarian TF-IDF saat ini.
+- Dokumen resmi prodi yang lengkap di `knowledge/` (SOP skripsi, kalender akademik, buku panduan PKL).
 - Penyetelan ambang dengan validasi silang dan data validasi terpisah.
 - Dasbor ringkasan umpan balik dan pertanyaan yang paling sering menjadi fallback, untuk bahan memperbaiki data.
 - Menambah intent baru (mis. kalender akademik, nilai) berdasarkan pertanyaan yang sering fallback.
 - Penerapan di server (mis. dengan `gunicorn`) dan HTTPS bila dipakai nyata.
 
-## 17. Pemecahan masalah
+## 19. Pemecahan masalah
 
 | Masalah | Penyebab dan solusi |
 |---|---|
@@ -489,6 +590,11 @@ git push -u origin nama-branch
 | Port 5000 sudah dipakai | Set `PORT=5001` di `.env`, atau tutup aplikasi lain |
 | Huruf portal tampak berbeda | Google Fonts butuh internet; tanpa internet dipakai huruf bawaan sistem |
 | Tombol LLM tidak berefek | `USE_LLM=1` dan `ANTHROPIC_API_KEY` harus keduanya terisi; bila gagal, chatbot lokal tetap menjawab |
+| Dokumen baru di `knowledge/` tidak ditemukan | Restart aplikasi (indeks dibangun saat mulai); pastikan ekstensi `.md` atau `.txt` dan bukan `README.md`. Cek `rag_potongan` di `/api/info` |
+| RAG menjawab pertanyaan di luar topik | Naikkan `RAG_CAKUPAN` (mis. 0.65) atau `RAG_AMBANG` di `.env` |
+| RAG terlalu sering menolak pertanyaan yang ada di dokumen | Turunkan `RAG_CAKUPAN` (mis. 0.5), dan tulis ulang judul dokumen sebagai pertanyaan mahasiswa |
+| Tampilan berantakan setelah menambah kelas Tailwind | Jalankan `npm run build:css`; kelas baru tidak ada di `static/tailwind.css` sebelum build ulang |
+| `npm run build:css` gagal | Jalankan `npm install` dulu; butuh Node.js versi LTS terbaru |
 | `git push` ditolak (`rejected`) | Jalankan `git pull --rebase origin <branch>`, selesaikan konflik, lalu push lagi |
 | Ingin mengosongkan log | Hentikan aplikasi dan hapus `logs.db`; berkas dibuat ulang saat aplikasi berjalan |
 
