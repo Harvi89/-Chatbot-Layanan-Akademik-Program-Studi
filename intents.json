@@ -1,304 +1,80 @@
 {
-  "jadwal": {
+  "akun_portal": {
     "contoh": [
-      "info jadwal kuliah terbaru",
-      "kapan perkuliahan semester ganjil dimulai",
-      "cara cek jadwal kelas di portal",
-      "jadwal matkul hari selasa jam berapa",
-      "ruang kuliah saya di gedung mana",
-      "bentrok jadwal mata kuliah solusinya gimana",
-      "kapan jadwal ujian tengah semester keluar",
-      "jdwl kuliah minggu ini liat dmn",
-      "jadwal perkuliahan prodi informatika"
+      "lupa password login portal akademik unp",
+      "akun siakad atau portal saya terkunci tidak bisa masuk",
+      "cara reset kata sandi akun sso mahasiswa",
+      "aktivasi email resmi mahasiswa unp gimana",
+      "perbaikan data biodata nik nama salah di portal",
+      "sinkronisasi data mahasiswa ke pddikti bermasalah",
+      "cara ganti nomor hp terdaftar di akun kampus",
+      "ga bisa login portal muncul pesan invalid username",
+      "dimana lapor jika akun portal mahasiswa diblokir",
+      "reset pw email kampus ke siapa ya",
+      "tidak bisa masuk sso kampus gagal otentikasi",
+      "error saat sign in akun mahasiswa portal akademik",
+      "ubah data tempat tanggal lahir di sistem kampus",
+      "forgot my student portal password reset link",
+      "unable to log in to university account locked",
+      "kode otp email kampus tidak masuk ke inbox",
+      "verifikasi dua langkah akun sso bermasalah",
+      "username mahasiswa tidak dikenali di portal",
+      "pengajuan pemulihan akses akun akademik ke helpdesk",
+      "lupa sandi siakad gara gara lama tidak dibuka",
+      "akun portal error padahal sudah bayar registrasi",
+      "ganti alamat email pemulihan akun kampus gimana"
     ],
     "respons": [
-      "Jadwal perkuliahan dan ruang kelas dapat diakses melalui Portal Akademik UNP (portal.unp.ac.id) pada menu Jadwal Kuliah.",
-      "Silakan login ke Portal Akademik untuk melihat rincian hari, jam, dan ruang perkuliahan semester berjalan."
+      "Kendala login, lupa kata sandi, atau pembaruan data akun Portal Akademik/SSO mahasiswa ditangani oleh unit layanan TI/akademik UNP. Demi keamanan, jangan pernah membagikan kata sandi atau data pribadi di chat ini.",
+      "Untuk reset akun yang terkunci atau koreksi biodata di portal, silakan ajukan permohonan resmi ke admin prodi atau helpdesk TI/BAK UNP dengan membawa identitas mahasiswa."
     ],
     "sub_respons": [
       {
         "kata_kunci": [
-          "bentrok",
-          "tabrakan",
-          "sama jam"
+          "password",
+          "kata sandi",
+          "pw",
+          "lupa",
+          "reset"
         ],
-        "jawaban": "Jika terdapat jadwal kuliah yang bentrok, segera laporkan ke admin prodi atau koordinator program studi sebelum masa revisi KRS berakhir agar dapat dicarikan kelas pengganti."
+        "jawaban": "Gunakan fitur Lupa Password pada halaman login Portal Akademik/SSO jika tersedia. Jika tidak berhasil, ajukan reset password ke helpdesk layanan TI atau admin akademik dengan verifikasi identitas resmi (jangan kirim password lewat chat)."
       },
       {
         "kata_kunci": [
-          "uts",
-          "uas",
-          "ujian"
+          "terkunci",
+          "blokir",
+          "diblokir",
+          "tidak bisa masuk",
+          "ga bisa masuk",
+          "ga bisa login",
+          "gagal login",
+          "tidak aktif"
         ],
-        "jawaban": "Jadwal pelaksanaan UTS dan UAS diumumkan sekitar 2 minggu sebelum masa ujian melalui Portal Akademik dan papan pengumuman/laman resmi FT UNP."
+        "jawaban": "Jika akun Portal Akademik terkunci atau gagal login berulang kali, tunggu beberapa saat lalu coba kembali atau hubungi layanan TI/BAK UNP melalui kanal resmi kampus untuk pembukaan akses."
       },
       {
         "kata_kunci": [
-          "dimana",
-          "di mana",
-          "dmn",
-          "lihat",
-          "liat",
-          "cek"
+          "email",
+          "aktivasi",
+          "student"
         ],
-        "jawaban": "Kamu bisa mengecek jadwal kuliah lengkap beserta dosen pengampu dan ruang kelasnya di Portal Akademik menu Jadwal Perkuliahan."
+        "jawaban": "Aktivasi dan kendala akun email resmi mahasiswa ditangani melalui unit layanan TI universitas sesuai panduan registrasi mahasiswa baru."
+      },
+      {
+        "kata_kunci": [
+          "biodata",
+          "nik",
+          "nama",
+          "pddikti",
+          "ktp",
+          "data diri",
+          "nomor hp"
+        ],
+        "jawaban": "Jika terdapat kesalahan nama, tanggal lahir, NIK, atau perlu pembaruan kontak pada Portal Akademik/PDDIKTI, ajukan perbaikan data ke bagian akademik/BAK dengan melampirkan dokumen pendukung resmi."
       }
     ],
     "sumber": "https://portal.unp.ac.id",
-    "diperbarui": "2026-12-06",
-    "sensitif": false
-  },
-  "krs": {
-    "contoh": [
-      "panduan pengisian krs online",
-      "tanggal mulai isi krs semester baru",
-      "dosen pa belum validasi krs saya",
-      "langkah revisi krs batal tambah",
-      "sistem krs error tidak bisa simpan matkul",
-      "batas kuota sks berdasarkan ips",
-      "cara ambil mata kuliah ulang di krs",
-      "krs blm di acc pa gmn ya",
-      "kapan tenggat akhir pengisian krs"
-    ],
-    "respons": [
-      "Pengisian KRS dilakukan secara daring melalui Portal Akademik sesuai jadwal kalender akademik dan wajib disetujui oleh Dosen PA.",
-      "Silakan input rencana studi di Portal Akademik, lalu hubungi Dosen PA untuk proses validasi agar status KRS aktif."
-    ],
-    "sub_respons": [
-      {
-        "kata_kunci": [
-          "acc",
-          "setujui",
-          "validasi",
-          "dosen pa",
-          "nunggu"
-        ],
-        "jawaban": "Jika KRS belum di-ACC, silakan hubungi Dosen PA secara sopan untuk meminta validasi. Apabila Dosen PA berhalangan hingga mendekati tenggat, segera hubungi admin prodi."
-      },
-      {
-        "kata_kunci": [
-          "ubah",
-          "revisi",
-          "ganti",
-          "batal",
-          "tambah",
-          "hapus"
-        ],
-        "jawaban": "Perubahan mata kuliah setelah KRS disetujui hanya dapat dilakukan pada masa Batal/Tambah (revisi KRS) dengan meminta Dosen PA membuka kunci validasi terlebih dahulu."
-      },
-      {
-        "kata_kunci": [
-          "error",
-          "gagal",
-          "tidak bisa",
-          "kendala",
-          "bug"
-        ],
-        "jawaban": "Jika terjadi error saat menyimpan KRS, pastikan tidak ada jadwal bentrok, SKS tidak melebihi batas IPS, serta status pembayaran UKT sudah lunas. Coba muat ulang browser atau lapor ke admin prodi."
-      },
-      {
-        "kata_kunci": [
-          "maksimal",
-          "sks",
-          "batas sks",
-          "kuota"
-        ],
-        "jawaban": "Jumlah maksimal SKS yang dapat diambil ditentukan oleh Indeks Prestasi Semester (IPS) sebelumnya (maksimal 24 SKS bagi mahasiswa dengan IPS >= 3,00)."
-      },
-      {
-        "kata_kunci": [
-          "kapan",
-          "periode",
-          "dibuka",
-          "tanggal",
-          "tenggat"
-        ],
-        "jawaban": "Periode pengisian dan revisi KRS mengikuti jadwal resmi pada Kalender Akademik UNP yang tertera di halaman depan Portal Akademik."
-      }
-    ],
-    "sumber": "https://portal.unp.ac.id",
-    "diperbarui": "2026-12-06",
-    "sensitif": false
-  },
-  "ukt": {
-    "contoh": [
-      "prosedur pembayaran ukt mahasiswa",
-      "bayar uang kuliah lewat bank mitra apa",
-      "syarat pengajuan banding atau turun ukt",
-      "permohonan cicilan pembayaran ukt",
-      "sudah bayar ukt tapi belum terverifikasi",
-      "dimana melihat rincian tagihan ukt",
-      "tenggat waktu pelunasan ukt semester ini",
-      "cara byr ukt via mobile banking",
-      "info penundaan pembayaran ukt"
-    ],
-    "respons": [
-      "Informasi tagihan, kanal pembayaran bank mitra, dan prosedur pengajuan penyesuaian UKT tersedia di laman resmi UKT UNP.",
-      "Silakan cek status tagihan UKT di Portal Akademik. Untuk kendala pembayaran atau pengajuan keringanan, hubungi bagian keuangan/admin prodi."
-    ],
-    "sub_respons": [
-      {
-        "kata_kunci": [
-          "keringanan",
-          "penurunan",
-          "turun",
-          "banding",
-          "cicil",
-          "tunda"
-        ],
-        "jawaban": "Pengajuan keringanan, penurunan golongan, atau cicilan UKT diproses secara daring melalui laman ukt.unp.ac.id sesuai periode yang dibuka dengan melampirkan dokumen pendukung."
-      },
-      {
-        "kata_kunci": [
-          "belum berubah",
-          "belum masuk",
-          "sudah transfer",
-          "verifikasi",
-          "pending"
-        ],
-        "jawaban": "Jika sudah transfer namun status di portal belum berubah dalam 1x24 jam kerja, simpan bukti pembayaran dan segera konfirmasi ke bagian keuangan/BAK UNP atau admin prodi."
-      },
-      {
-        "kata_kunci": [
-          "tagihan",
-          "nominal",
-          "cek",
-          "dimana",
-          "di mana",
-          "bank"
-        ],
-        "jawaban": "Rincian tagihan UKT dapat dilihat pada menu Keuangan di Portal Akademik, dan pembayarannya dilayani melalui teller, ATM, maupun M-Banking bank mitra UNP (Bank Nagari, BNI, BRI, Mandiri)."
-      },
-      {
-        "kata_kunci": [
-          "batas",
-          "tanggal",
-          "kapan",
-          "tenggat",
-          "jadwal"
-        ],
-        "jawaban": "Batas akhir pembayaran UKT ditetapkan sesuai Kalender Akademik UNP sebelum masa pengisian KRS dimulai."
-      }
-    ],
-    "sumber": "https://ukt.unp.ac.id",
-    "diperbarui": "2026-12-06",
-    "sensitif": true
-  },
-  "cuti": {
-    "contoh": [
-      "prosedur pengajuan cuti kuliah",
-      "dokumen persyaratan cuti akademik",
-      "batas maksimal cuti selama kuliah",
-      "dampak cuti terhadap status mahasiswa",
-      "kapan waktu pengajuan berhenti studi sementara",
-      "apakah cuti kuliah tetap bayar ukt",
-      "alur persetujuan formulir cuti ke kaprodi",
-      "cara urus cuti akademik online",
-      "ketentuan cuti mahasiswa unp"
-    ],
-    "respons": [
-      "Pengajuan cuti akademik (Berhenti Studi Sementara/BSS) diajukan melalui Portal Akademik dengan persetujuan Dosen PA dan Kaprodi sebelum perkuliahan dimulai.",
-      "Mahasiswa aktif dapat mengajukan cuti akademik maksimal 2 semester selama masa studi sesuai ketentuan peraturan akademik UNP."
-    ],
-    "sub_respons": [
-      {
-        "kata_kunci": [
-          "syarat",
-          "dokumen",
-          "berkas",
-          "cara"
-        ],
-        "jawaban": "Syarat cuti akademik: terdaftar sebagai mahasiswa aktif, telah menempuh minimal 2 semester, melampirkan surat permohonan yang disetujui Dosen PA & Kaprodi, serta bebas tunggakan UKT."
-      },
-      {
-        "kata_kunci": [
-          "maksimal",
-          "berapa lama",
-          "berapa semester"
-        ],
-        "jawaban": "Cuti akademik diberikan maksimal selama 2 (dua) semester selama masa studi dan tidak diperhitungkan dalam batas maksimal masa studi."
-      },
-      {
-        "kata_kunci": [
-          "status",
-          "aktif",
-          "nonaktif"
-        ],
-        "jawaban": "Selama menjalani cuti akademik resmi, status mahasiswa tercatat sebagai Cuti (BSS) sehingga tidak dianggap mangkir/alpa dan tidak dikenakan tagihan UKT penuh."
-      },
-      {
-        "kata_kunci": [
-          "batas",
-          "kapan",
-          "tanggal",
-          "jadwal"
-        ],
-        "jawaban": "Permohonan cuti akademik harus diajukan paling lambat sebelum berakhirnya masa pengisian KRS pada semester berjalan."
-      }
-    ],
-    "sumber": "https://bak.unp.ac.id",
-    "diperbarui": "2026-12-06",
-    "sensitif": false
-  },
-  "skripsi": {
-    "contoh": [
-      "ketentuan daftar seminar proposal tugas akhir",
-      "alur pendaftaran sidang munaqasyah skripsi",
-      "mekanisme pembagian dosen pembimbing skripsi",
-      "syarat minimal sks untuk mengajukan judul skripsi",
-      "prosedur perubahan judul setelah sempro",
-      "template format penulisan skripsi informatika",
-      "berkas persyaratan ujian akhir skripsi",
-      "syarat maju sempro apa aja",
-      "info pengajuan tugas akhir prodi"
-    ],
-    "respons": [
-      "Panduan penyusunan tugas akhir, alur pengajuan judul, serta syarat seminar proposal dan sidang skripsi tersedia di laman Prodi S1 Informatika FT UNP.",
-      "Pastikan kamu telah memenuhi syarat minimal SKS lulus dan berkonsultasi dengan koordinator tugas akhir sebelum mendaftar sempro atau sidang."
-    ],
-    "sub_respons": [
-      {
-        "kata_kunci": [
-          "proposal",
-          "sempro"
-        ],
-        "jawaban": "Syarat Seminar Proposal (Sempro): telah lulus minimal 110–120 SKS (termasuk matkul Metodologi Penelitian), memiliki draf proposal yang telah di-ACC dosen pembimbing, serta melengkapi berkas pendaftaran di prodi."
-      },
-      {
-        "kata_kunci": [
-          "sidang",
-          "ujian akhir",
-          "munaqasyah"
-        ],
-        "jawaban": "Pendaftaran sidang skripsi dilakukan setelah lulus seluruh mata kuliah wajib/pilihan, memperoleh ACC naskah skripsi dari pembimbing, dan mengunggah berkas syarat sidang ke sistem prodi."
-      },
-      {
-        "kata_kunci": [
-          "pembimbing",
-          "dospem",
-          "ditentukan"
-        ],
-        "jawaban": "Dosen pembimbing skripsi ditetapkan oleh Ketua/Koordinator Program Studi berdasarkan kesesuaian bidang keahlian dosen dengan topik penelitian yang diajukan mahasiswa."
-      },
-      {
-        "kata_kunci": [
-          "ganti",
-          "ubah",
-          "revisi judul"
-        ],
-        "jawaban": "Perubahan judul skripsi setelah sempro diperbolehkan selama masih dalam lingkup topik yang sama atas persetujuan dosen pembimbing. Jika berubah total, wajib mengajukan seminar ulang."
-      },
-      {
-        "kata_kunci": [
-          "minimal",
-          "sks",
-          "berapa sks"
-        ],
-        "jawaban": "Mahasiswa dapat mulai mengajukan judul skripsi setelah menempuh dan lulus minimal 110–120 SKS dengan IPK minimal 2,00 sesuai pedoman akademik prodi."
-      }
-    ],
-    "sumber": "https://informatika.ft.unp.ac.id",
-    "diperbarui": "2026-12-06",
+    "diperbarui": "2026-12-19",
     "sensitif": false
   },
   "beasiswa": {
@@ -311,7 +87,26 @@
       "jadwal seleksi beasiswa semester ini",
       "info beasiswa bank indonesia atau djarum",
       "syarat ajukan bsw kampus",
-      "cara daftar beasiswa di kemahasiswaan"
+      "cara daftar beasiswa di kemahasiswaan",
+      "pencairan dana beasiswa kip kapan masuk rekening",
+      "jenis bantuan dana kuliah dan beasiswa yang ditawarkan kampus",
+      "ketentuan beasiswa bagi mahasiswa kurang mampu secara ekonomi",
+      "apakah penerima beasiswa boleh merangkap bantuan lain",
+      "beasiswa untuk prestasi olahraga seni atau non akademik",
+      "info beasiswa pertukaran pelajar atau studi ke luar negeri",
+      "besaran dana bantuan hidup penerima kip kuliah",
+      "syarat mempertahankan beasiswa agar tidak dihentikan karena ipk",
+      "penyebab umum gagal lolos seleksi administrasi beasiswa",
+      "program beasiswa peningkatan prestasi akademik ppa",
+      "program beasiswa unggulan kemendikbud untuk mahasiswa",
+      "beasiswa bagi mahasiswa yatim piatu atau keluarga prasejahtera",
+      "kelayakan mahasiswa tingkat akhir mengajukan beasiswa",
+      "hasil pengumuman lolos tahap wawancara beasiswa",
+      "tautan resmi registrasi program beasiswa kemahasiswaan",
+      "scholarship eligibility and application guide for students",
+      "financial aid programs available for university undergraduates",
+      "info bsw prestasi dan syarat sertifikat lomba",
+      "mekanisme transfer dana beasiswa ke rekening penerima"
     ],
     "respons": [
       "Informasi pembukaan beasiswa (KIP Kuliah, Beasiswa Prestasi, maupun mitra swasta) diumumkan secara resmi melalui laman Direktorat Kemahasiswaan UNP.",
@@ -322,16 +117,21 @@
         "kata_kunci": [
           "kip",
           "kurang mampu",
-          "tidak mampu"
+          "tidak mampu",
+          "pencairan",
+          "cair"
         ],
-        "jawaban": "Pendaftaran KIP Kuliah mengacu pada ketentuan Kemendikbudristek (terdata di DTKS/P3KE atau melampirkan surat keterangan tidak mampu) dan diverifikasi oleh bagian kemahasiswaan UNP."
+        "jawaban": "Informasi pendaftaran, verifikasi, dan jadwal pencairan KIP Kuliah mengacu pada ketentuan kementerian serta diumumkan resmi oleh bagian kemahasiswaan UNP di kemahasiswaan.unp.ac.id."
       },
       {
         "kata_kunci": [
           "prestasi",
-          "ipk"
+          "ipk",
+          "beasw",
+          "pemda",
+          "dobel"
         ],
-        "jawaban": "Beasiswa prestasi umumnya mensyaratkan status mahasiswa aktif (minimal semester 2/3), IPK minimal 3,00–3,25, serta tidak sedang menerima beasiswa dari sumber lain."
+        "jawaban": "Beasiswa prestasi umumnya mensyaratkan status mahasiswa aktif, capaian IPK sesuai kriteria masing-masing program beasiswa, serta ketentuan tidak sedang menerima beasiswa lain yang melarang pendanaan ganda."
       },
       {
         "kata_kunci": [
@@ -339,61 +139,380 @@
           "dikumpul",
           "kumpul",
           "kemana",
-          "ke mana"
+          "ke mana",
+          "dokumen"
         ],
-        "jawaban": "Berkas pendaftaran beasiswa diunggah secara daring melalui sistem informasi kemahasiswaan UNP dan/atau diserahkan ke bagian kemahasiswaan fakultas/universitas sesuai pengumuman tiap program."
+        "jawaban": "Berkas pendaftaran beasiswa diunggah secara daring melalui sistem informasi kemahasiswaan UNP dan/atau diserahkan ke bagian kemahasiswaan sesuai pengumuman tiap program."
+      },
+      {
+        "kata_kunci": [
+          "ppa",
+          "unggulan",
+          "yatim",
+          "luar negeri",
+          "non-akademik",
+          "non akademik",
+          "semester akhir",
+          "apa saja"
+        ],
+        "jawaban": "Jenis beasiswa yang tersedia (seperti KIP Kuliah, beasiswa prestasi/non-akademik, PPA, beasiswa unggulan, maupun mitra eksternal) beserta syarat kelayakan semester berubah setiap periode. Cek pengumuman resmi terbaru di kemahasiswaan.unp.ac.id."
+      },
+      {
+        "kata_kunci": [
+          "tidak lolos",
+          "gagal",
+          "dicabut",
+          "ipk turun",
+          "nominal",
+          "pengumuman",
+          "link",
+          "dua beasiswa"
+        ],
+        "jawaban": "Hasil seleksi, ketentuan pencabutan akibat penurunan IPK, larangan beasiswa ganda, dan nominal bantuan mengikuti petunjuk teknis masing-masing pemberi beasiswa. Untuk penjelasan detail hasil seleksi, hubungi bagian Kemahasiswaan UNP."
       }
     ],
     "sumber": "https://kemahasiswaan.unp.ac.id",
-    "diperbarui": "2026-12-06",
+    "diperbarui": "2026-12-19",
     "sensitif": false
   },
-  "transkrip": {
+  "cuti": {
     "contoh": [
-      "prosedur pengajuan transkrip nilai akademik",
-      "dimana unduh kartu hasil studi khs",
-      "lama proses legalisir transkrip nilai",
-      "cetak transkrip sementara mandiri di portal",
-      "nilai mata kuliah belum diinput dosen",
-      "syarat legalisir transkrip dan ijazah",
-      "cara melihat riwayat nilai per semester",
-      "minta transkrip nilai resmi ke bagian akademik",
-      "khs semester kemarin error"
+      "prosedur pengajuan cuti kuliah",
+      "dokumen persyaratan cuti akademik",
+      "batas maksimal cuti selama kuliah",
+      "dampak cuti terhadap status mahasiswa",
+      "kapan waktu pengajuan berhenti studi sementara",
+      "apakah cuti kuliah tetap bayar ukt",
+      "alur persetujuan formulir cuti ke kaprodi",
+      "cara urus cuti akademik online",
+      "ketentuan cuti mahasiswa unp",
+      "cara aktif kembali setelah masa cuti selesai",
+      "syarat berhenti studi sementara untuk mahasiswa baru semester awal",
+      "mengajukan permohonan cuti saat perkuliahan sudah berjalan",
+      "apakah durasi berhenti studi dihitung dalam batas masa studi",
+      "kewajiban melampirkan surat izin wali atau orang tua saat bss",
+      "pengaruh berhenti studi sementara terhadap status penerima beasiswa",
+      "pembatalan permohonan cuti setelah surat keputusan diterbitkan",
+      "cara mengurus cuti jika rencana studi semester ini sudah divalidasi",
+      "alasan yang diakui kampus untuk izin berhenti studi sementara",
+      "hak mahasiswa ikut ukm atau organisasi saat berstatus cuti",
+      "tempat mengunduh blangko formulir berhenti studi sementara",
+      "biaya administrasi selama menjalani masa cuti perkuliahan",
+      "prosedur pengaktifan status mahasiswa pasca selesai bss",
+      "academic leave policy and procedure for students",
+      "applying for temporary study suspension form requirements",
+      "cuuti kuliah bisa berapa smstr berturut turut",
+      "batas pengumpulan borang bss untuk semester depan",
+      "bisa mengajukan izin berhenti kuliah sementara bahasa inggris",
+      "prosedur cuti ketika kartu rencana studi semester ini aktif"
     ],
     "respons": [
-      "Kartu Hasil Studi (KHS) dan transkrip nilai sementara dapat diunduh mandiri melalui Portal Akademik pada menu Hasil Studi.",
-      "Untuk transkrip nilai resmi yang ditandatangani pimpinan dan legalisir, silakan ajukan permohonan melalui layanan akademik fakultas/prodi."
+      "Pengajuan cuti akademik (Berhenti Studi Sementara/BSS) diajukan melalui Portal Akademik dengan persetujuan Dosen PA dan Kaprodi sesuai ketentuan akademik UNP.",
+      "Ketentuan syarat, batas lama cuti, dan prosedur pengaktifan kembali mahasiswa dapat diakses melalui laman BAK UNP atau admin prodi."
     ],
     "sub_respons": [
       {
         "kata_kunci": [
-          "legalisir",
-          "pengesahan",
-          "diambil"
+          "aktif kembali",
+          "balik kuliah",
+          "habis cuti",
+          "setelah cuti",
+          "reaktivasi",
+          "aktif kuliah lagi"
         ],
-        "jawaban": "Legalisir transkrip nilai diajukan di bagian akademik fakultas dengan membawa salinan fotokopi dan dokumen asli. Proses pengesahan umumnya memakan waktu 1–3 hari kerja."
+        "jawaban": "Untuk aktif kembali setelah masa cuti berakhir, lakukan pengajuan pengaktifan status mahasiswa melalui admin prodi/BAK sebelum periode pembayaran UKT dan pengisian KRS semester berikutnya."
       },
       {
         "kata_kunci": [
-          "nilai",
-          "belum keluar",
-          "kosong",
-          "blm keluar"
+          "syarat",
+          "dokumen",
+          "berkas",
+          "cara",
+          "urus",
+          "formulir",
+          "borang"
         ],
-        "jawaban": "Jika nilai mata kuliah belum keluar melewati batas akhir penginputan nilai di kalender akademik, silakan konfirmasi langsung ke dosen pengampu mata kuliah terkait atau lapor ke admin prodi."
+        "jawaban": "Pengajuan cuti akademik umumnya memerlukan status mahasiswa aktif, telah memenuhi minimal masa studi awal, surat permohonan yang disetujui Dosen PA & Kaprodi, serta bebas tunggakan UKT. Verifikasi detail syarat terbaru di bak.unp.ac.id."
       },
       {
         "kata_kunci": [
-          "khs",
-          "cetak sendiri",
-          "mandiri",
-          "sementara"
+          "maksimal",
+          "berapa lama",
+          "berapa semester"
         ],
-        "jawaban": "KHS dan transkrip nilai sementara bisa langsung diunduh dan dicetak sendiri lewat Portal Akademik. Namun untuk transkrip resmi berstempel basah/TTE, wajib diajukan ke bagian akademik."
+        "jawaban": "Batas maksimal cuti akademik selama masa studi mengacu pada Peraturan Akademik UNP (umumnya hingga 2 semester). Pastikan cek ketentuan terbaru ke admin prodi atau BAK."
+      },
+      {
+        "kata_kunci": [
+          "status",
+          "aktif",
+          "nonaktif",
+          "bayar ukt",
+          "tetap bayar",
+          "tagihan ukt"
+        ],
+        "jawaban": "Selama menjalani cuti akademik resmi, status mahasiswa tercatat sebagai Cuti/BSS sehingga tidak dianggap mangkir; ketentuan biaya registrasi selama cuti mengikuti kebijakan resmi universitas."
+      },
+      {
+        "kata_kunci": [
+          "batas",
+          "kapan",
+          "tanggal",
+          "jadwal"
+        ],
+        "jawaban": "Permohonan cuti akademik harus diajukan sebelum tenggat waktu yang tercantum pada Kalender Akademik UNP (biasanya sebelum berakhirnya masa pengisian KRS)."
+      },
+      {
+        "kata_kunci": [
+          "semester satu",
+          "tengah semester",
+          "masa studi",
+          "berapa kali",
+          "orang tua",
+          "krs sudah",
+          "organisasi",
+          "batalin",
+          "batal",
+          "alasan",
+          "biaya"
+        ],
+        "jawaban": "Ketentuan khusus cuti akademik (seperti syarat minimal semester awal, cuti di tengah semester, perhitungan masa studi, surat persetujuan orang tua, pembatalan cuti, biaya administrasi, serta hak organisasi) mengacu pada Peraturan Akademik UNP. Konfirmasi langsung ke admin prodi atau BAK di bak.unp.ac.id."
+      }
+    ],
+    "sumber": "https://bak.unp.ac.id",
+    "diperbarui": "2026-12-19",
+    "sensitif": false
+  },
+  "elearning_lms": {
+    "contoh": [
+      "cara login platform elearning lms unp",
+      "tidak bisa unggah file tugas di elearning error",
+      "mata kuliah belum muncul di halaman lms saya",
+      "minta kode enrollment kelas elearning ke siapa",
+      "absensi online di spada elearning tidak bisa diklik",
+      "kuis daring tertutup sebelum waktu pengumpulan",
+      "format ukuran maksimal upload tugas di elearning",
+      "elarning kampus lagi down atau maintenance ya",
+      "cara akses materi rekaman kuliah di lms",
+      "kendala submit uts online lewat elearning",
+      "cannot upload assignment file on lms portal",
+      "course not showing up in my elearning dashboard",
+      "token atau kunci masuk kelas daring diminta di lms",
+      "link pengumpulan tugas elearning sudah terkunci",
+      "kendala jaringan waktu mengerjakan quiz di lms",
+      "presensi daring di spada tercatat alpa padahal hadir",
+      "unduh silabus dan modul ajar dari platform elearning",
+      "video pembelajaran tidak bisa diputar di lms",
+      "cara reset percobaan kuis online karena error browser",
+      "gagal akses server pembelajaran daring kampus"
+    ],
+    "respons": [
+      "Layanan pembelajaran daring (e-learning/LMS) UNP digunakan untuk akses materi, pengumpulan tugas, presensi online, dan kuis. Pastikan kamu mengakses tautan resmi e-learning UNP dan memeriksa koneksi internet.",
+      "Jika mengalami kendala teknis pada e-learning seperti mata kuliah belum muncul atau gagal unggah tugas, silakan konfirmasi ke dosen pengampu mata kuliah atau unit pengelola pembelajaran daring UNP."
+    ],
+    "sub_respons": [
+      {
+        "kata_kunci": [
+          "enroll",
+          "enrollment",
+          "enrollment key",
+          "kode kelas",
+          "belum muncul",
+          "belum tampil",
+          "tidak ada kelas"
+        ],
+        "jawaban": "Jika mata kuliah belum muncul di dashboard e-learning atau membutuhkan enrollment key/kode kelas, silakan tanyakan langsung kepada dosen pengampu mata kuliah yang bersangkutan."
+      },
+      {
+        "kata_kunci": [
+          "upload",
+          "unggah",
+          "submit",
+          "kirim tugas",
+          "ukuran file",
+          "kumpul tugas"
+        ],
+        "jawaban": "Saat gagal mengunggah tugas di e-learning, periksa format dan batas ukuran file yang diizinkan pada instruksi tugas. Bila batas waktu sudah terlewat akibat gangguan sistem, segera simpan tangkapan layar bukti error dan hubungi dosen pengampu."
+      },
+      {
+        "kata_kunci": [
+          "absen",
+          "absensi",
+          "presensi",
+          "kehadiran"
+        ],
+        "jawaban": "Kendala presensi online di e-learning (misalnya tombol tidak aktif atau jadwal presensi terkunci) dikonfirmasi langsung kepada dosen pengampu pada hari perkuliahan tersebut."
+      },
+      {
+        "kata_kunci": [
+          "down",
+          "maintenance",
+          "error",
+          "lemot",
+          "gangguan",
+          "kuis",
+          "rekaman",
+          "video"
+        ],
+        "jawaban": "Apabila server e-learning mengalami gangguan atau materi/kuis daring tidak dapat diakses, segera dokumentasikan bukti kendala (tangkapan layar dengan waktu terlihat) dan laporkan ke dosen pengampu serta admin TI."
+      }
+    ],
+    "sumber": "ISI_TAUTAN_RESMI_LMS_UNP",
+    "diperbarui": "2026-12-19",
+    "sensitif": false
+  },
+  "jadwal": {
+    "contoh": [
+      "info jadwal kuliah terbaru",
+      "cek jadwal kelas di portal akademik",
+      "jadwal matkul hari selasa jam berapa",
+      "ruang kuliah saya di gedung mana",
+      "bentrok jadwal mata kuliah solusinya gimana",
+      "kapan jadwal ujian tengah semester keluar",
+      "jdwl kuliah minggu ini liat dmn",
+      "jadwal perkuliahan prodi informatika",
+      "jam berapa kelas algoritma dimulai",
+      "daftar mata kuliah dan dosen pengampu hari rabu",
+      "informasi perubahan jam perkuliahan secara mendadak",
+      "ketentuan kelas pengganti bila dosen tidak hadir mengajar",
+      "pelaksanaan perkuliahan secara tatap muka luring atau daring",
+      "lokasi laboratorium untuk sesi praktikum semester ini",
+      "daftar mata kuliah hari kamis dan jumat beserta jamnya",
+      "apakah jadwal perkuliahan mencakup hari akhir pekan",
+      "jam mulai sesi perkuliahan pertama di pagi hari",
+      "pengumuman jadwal ujian susulan untuk yang berhalangan",
+      "unduh berkas jadwal perkuliahan semester berjalan format pdf",
+      "kapan jadwal perkuliahan semester baru dipublikasikan di portal",
+      "dosen terlambat atau belum masuk kelas sesuai jadwal",
+      "daftar waktu dan lokal ujian akhir semester fakultas",
+      "class timetable and lecture room information",
+      "midterm and final exam schedule lookup",
+      "cek jdwl uts sm uas dmn ya",
+      "mata kuliah wajib hari senin dilaksanakan di lokal mana",
+      "waktu dan jam kelas kuliah pada hari tertentu",
+      "informasi jadwal pelaksanaan ujian remedial perbaikan",
+      "jadwal agenda seminar dan evaluasi perkuliahan"
+    ],
+    "respons": [
+      "Jadwal perkuliahan, dosen pengampu, dan ruang kelas dapat diakses melalui Portal Akademik UNP (portal.unp.ac.id) pada menu Jadwal Kuliah.",
+      "Silakan login ke Portal Akademik untuk melihat rincian hari, jam, serta ruang perkuliahan semester berjalan."
+    ],
+    "sub_respons": [
+      {
+        "kata_kunci": [
+          "bentrok",
+          "tabrakan",
+          "sama jam",
+          "tumpang tindih"
+        ],
+        "jawaban": "Jika terdapat jadwal kuliah yang bentrok, segera laporkan ke admin prodi atau koordinator program studi sebelum masa revisi KRS berakhir agar dapat dicarikan penyesuaian kelas."
+      },
+      {
+        "kata_kunci": [
+          "uts",
+          "uas",
+          "ujian"
+        ],
+        "jawaban": "Jadwal pelaksanaan UTS dan UAS diumumkan melalui Portal Akademik serta pengumuman resmi fakultas/prodi menjelang masa ujian."
+      },
+      {
+        "kata_kunci": [
+          "ruang",
+          "gedung",
+          "lokal",
+          "kelas mana"
+        ],
+        "jawaban": "Informasi ruang kelas atau lokal perkuliahan dapat dilihat langsung di sebelah nama mata kuliah pada menu Jadwal Perkuliahan di Portal Akademik."
+      },
+      {
+        "kata_kunci": [
+          "dimana",
+          "di mana",
+          "dmn",
+          "lihat",
+          "liat",
+          "cek"
+        ],
+        "jawaban": "Kamu bisa mengecek jadwal kuliah lengkap beserta dosen pengampu dan ruang kelasnya di Portal Akademik pada menu Jadwal Perkuliahan."
+      },
+      {
+        "kata_kunci": [
+          "berubah",
+          "pengganti",
+          "terlambat",
+          "susulan",
+          "daring",
+          "luring",
+          "sabtu",
+          "pdf",
+          "praktikum",
+          "lab"
+        ],
+        "jawaban": "Untuk perubahan jadwal mendadak, kelas pengganti, status daring/luring, lokasi lab praktikum, atau ujian susulan, silakan konfirmasi langsung kepada dosen pengampu/ketua kelas dan pantau pembaruan pada Portal Akademik serta pengumuman prodi."
       }
     ],
     "sumber": "https://portal.unp.ac.id",
-    "diperbarui": "2026-12-06",
+    "diperbarui": "2026-12-19",
+    "sensitif": false
+  },
+  "kalender_akademik": {
+    "contoh": [
+      "kalender akademik unp tahun ajaran ini",
+      "kapan libur semester ganjil dimulai",
+      "tanggal berapa awal masuk perkuliahan semester baru",
+      "jadwal minggu tenang sebelum ujian semester",
+      "kapan batas akhir masa perkuliahan aktif",
+      "agenda kegiatan akademik tahunan universitas",
+      "jadwal herregistrasi semester depan kapan ya",
+      "download pdf kalender akademik unp di mana",
+      "berapa lama durasi libur antar semester",
+      "tanggal dies natalis atau libur akademik kampus",
+      "kapan perkuliahan efektif semester genap berakhir",
+      "jadwal resmi libur akhir semester dan transisi tahun ajaran",
+      "kalender pendidikan universitas untuk satu tahun akademik",
+      "periode masa tenang belajar sebelum pelaksanaan uas",
+      "academic calendar dates for semester break",
+      "university registration timeline for upcoming term",
+      "berkas klender akademik resmi unp terbaru",
+      "kapan masa aktif belajar semester ganjil dimulai",
+      "jadwal agenda tahunan rektorat dan kegiatan akademik",
+      "cek tanggal penting perkuliahan satu tahun ke depan"
+    ],
+    "respons": [
+      "Jadwal lengkap awal perkuliahan, minggu tenang, libur semester, hingga masa registrasi tahunan tercantum dalam Kalender Akademik UNP.",
+      "Silakan unduh dokumen Kalender Akademik resmi tahun berjalan melalui laman bak.unp.ac.id atau pengumuman di Portal Akademik."
+    ],
+    "sub_respons": [
+      {
+        "kata_kunci": [
+          "libur",
+          "liburan",
+          "selesai kuliah",
+          "batas akhir minggu"
+        ],
+        "jawaban": "Jadwal dimulainya dan berakhirnya masa kuliah aktif serta libur antarsemester tertera secara rinci pada dokumen Kalender Akademik resmi UNP di bak.unp.ac.id."
+      },
+      {
+        "kata_kunci": [
+          "minggu tenang",
+          "masa tenang"
+        ],
+        "jawaban": "Pelaksanaan minggu tenang menjelang ujian akhir semester mengikuti tanggal yang telah ditetapkan dalam Kalender Akademik UNP."
+      },
+      {
+        "kata_kunci": [
+          "download",
+          "unduh",
+          "pdf",
+          "klender",
+          "herregistrasi",
+          "awal semester"
+        ],
+        "jawaban": "Dokumen resmi Kalender Akademik UNP (berisi jadwal awal semester dan herregistrasi) dapat diunduh melalui laman resmi bak.unp.ac.id atau Portal Akademik."
+      }
+    ],
+    "sumber": "https://bak.unp.ac.id",
+    "diperbarui": "2026-12-19",
     "sensitif": false
   },
   "kontak": {
@@ -406,11 +525,32 @@
       "jam buka pelayanan admin mahasiswa",
       "cara menghubungi staf tata usaha prodi",
       "dimana letak kantor prodi informatika",
-      "info kontak resmi fakultas teknik"
+      "info kontak resmi fakultas teknik",
+      "hari sabtu layanan admin prodi tutup ya",
+      "nomor whatsapp layanan resmi bagian akademik",
+      "akun media sosial instagram atau kanal telegram resmi prodi",
+      "tautan situs web resmi program studi informatika",
+      "kontak unit keuangan universitas untuk urusan pembayaran",
+      "alamat surel resmi bagian akademik dan kemahasiswaan fakultas",
+      "alamat lengkap kampus air tawar dan gedung layanan",
+      "jam pelayanan tata usaha khusus hari jumat",
+      "apakah perlu membuat janji sebelum berkunjung ke sekretariat",
+      "cara menghubungi pimpinan jurusan atau koordinator prodi",
+      "nama pejabat ketua program studi informatika periode ini",
+      "alamat email resmi dosen pembimbing akademik saya",
+      "hari kerja dan jadwal libur loket layanan akademik",
+      "official contact email and phone for faculty office",
+      "office hours and location of the department administration",
+      "no telp sm email tata usaha dmn",
+      "hubungi staf administrasi akademik lewat kanal resmi apa",
+      "nomor telepon layanan universitas yang bisa dihubungi",
+      "alamat gedung dan lokasi kampus tempat layanan akademik",
+      "ketentuan membuat jadwal janji temu dengan staf administrasi",
+      "email resmi dosen pembimbing akademik program studi"
     ],
     "respons": [
-      "Layanan administrasi Prodi S1 Informatika FT UNP beroperasi pada hari kerja (Senin–Jumat, 08.00–16.00 WIB) di Gedung Fakultas Teknik UNP.",
-      "Kamu dapat menghubungi sekretariat prodi melalui email resmi di informatika@ft.unp.ac.id atau datang langsung pada jam layanan."
+      "Layanan administrasi Prodi S1 Informatika FT UNP beroperasi pada hari kerja di Gedung Fakultas Teknik, Kampus Air Tawar UNP.",
+      "Kamu dapat menghubungi sekretariat prodi melalui kontak resmi di laman informatika.ft.unp.ac.id atau datang langsung pada jam layanan."
     ],
     "sub_respons": [
       {
@@ -418,9 +558,12 @@
           "jam",
           "buka",
           "operasional",
-          "waktu"
+          "waktu",
+          "tutup",
+          "sabtu",
+          "minggu"
         ],
-        "jawaban": "Jam layanan administrasi prodi adalah Senin–Kamis pukul 08.00–16.00 WIB dan Jumat pukul 08.00–16.30 WIB (istirahat pukul 12.00–13.30 WIB)."
+        "jawaban": "Layanan administrasi prodi beroperasi pada hari kerja (Senin–Jumat) mengikuti jam kerja resmi UNP; layanan tutup pada akhir pekan dan hari libur nasional. Cek jadwal istirahat layanan langsung di kantor prodi."
       },
       {
         "kata_kunci": [
@@ -438,56 +581,153 @@
           "email",
           "telepon",
           "nomor",
-          "wa",
-          "kontak"
+          "whatsapp",
+          "nomor wa",
+          "hotline",
+          "kontak",
+          "staf"
         ],
-        "jawaban": "Kamu dapat menghubungi layanan resmi Prodi S1 Informatika melalui email informatika@ft.unp.ac.id atau informasi kontak di laman informatika.ft.unp.ac.id."
+        "jawaban": "Kamu dapat menghubungi layanan resmi Prodi S1 Informatika melalui informasi kontak resmi yang tercantum di laman informatika.ft.unp.ac.id."
+      },
+      {
+        "kata_kunci": [
+          "instagram",
+          "website",
+          "telegram",
+          "keuangan",
+          "kaprodi",
+          "ketua prodi",
+          "ketua jurusan",
+          "janji",
+          "jumat",
+          "libur"
+        ],
+        "jawaban": "Daftar kanal resmi (website, media sosial, layanan persuratan, dan pimpinan prodi) dapat dilihat di informatika.ft.unp.ac.id. Untuk urusan keuangan mahasiswa, silakan merujuk ke laman ukt.unp.ac.id atau loket bagian keuangan universitas pada hari kerja."
       }
     ],
     "sumber": "https://informatika.ft.unp.ac.id",
-    "diperbarui": "2026-12-06",
+    "diperbarui": "2026-12-19",
     "sensitif": false
   },
-  "wisuda": {
+  "krs": {
     "contoh": [
-      "jadwal pendaftaran wisuda periode terbaru",
-      "kelengkapan berkas syarat wisuda unp",
-      "batas minimal ipk kelulusan wisuda",
-      "kapan pelaksanaan wisuda berikutnya",
-      "alur pendaftaran yudisium dan wisuda",
-      "syarat sertifikat toefl untuk daftar wisuda",
-      "cara unggah berkas wisuda di portal",
-      "info pendaftaran wisuda sarjana",
-      "prosedur bebas pustaka sebelum wisuda"
+      "panduan pengisian krs online",
+      "tanggal mulai isi krs semester baru",
+      "dosen pa belum validasi krs saya",
+      "langkah revisi krs batal tambah",
+      "sistem krs error tidak bisa simpan matkul",
+      "batas kuota sks berdasarkan ips",
+      "krs blm di acc pa gmn ya",
+      "kapan tenggat akhir pengisian krs",
+      "cara cetak kartu rencana studi setelah disetujui",
+      "cara membatalkan atau menghapus mata kuliah dalam rencana studi",
+      "mengulang mata kuliah semester lalu di rencana studi baru",
+      "solusi bila kelas penuh dan kuota peserta krs sudah habis",
+      "mata kuliah pilihan atau wajib tidak tampil di daftar krs",
+      "ketentuan mengambil mata kuliah lintas semester atau semester atas",
+      "syarat mata kuliah prasyarat belum tuntas saat ambil krs",
+      "prosedur pindah kelas atau tukar jadwal setelah validasi krs",
+      "sanksi atau denda keterlambatan pengisian kartu rencana studi",
+      "pengaruh status pembayaran ukt terhadap akses pengisian krs",
+      "batas maksimal beban sks sesuai raihan ips semester lalu",
+      "gangguan server atau kode error saat mengakses halaman krs",
+      "daftar mata kuliah di krs mendadak hilang setelah keluar portal",
+      "tidak bisa masuk halaman pengisian rencana studi di portal",
+      "tenggat waktu periode batal tambah dan penutupan krs online",
+      "course registration portal steps and add drop period",
+      "how to print approved study plan card online",
+      "jatah sks dibatasi kurang dari 24 gara gara ips",
+      "jumlah sks maksimal yang diperoleh berdasarkan nilai ips",
+      "cara mendaftar mata kuliah online lewat portal mahasiswa",
+      "syarat mengisi rencana studi bila tagihan ukt belum lunas"
     ],
     "respons": [
-      "Pendaftaran wisuda dilakukan secara daring melalui portal wisuda.unp.ac.id setelah mahasiswa dinyatakan lulus ujian skripsi dan menyelesaikan yudisium fakultas.",
-      "Silakan pantau jadwal pembukaan periode wisuda serta syarat kelengkapan berkas di laman wisuda.unp.ac.id."
+      "Pengisian KRS dilakukan secara daring melalui Portal Akademik sesuai jadwal kalender akademik dan wajib disetujui oleh Dosen PA.",
+      "Silakan input rencana studi di Portal Akademik, lalu hubungi Dosen PA untuk proses validasi agar status KRS aktif."
     ],
     "sub_respons": [
       {
         "kata_kunci": [
-          "berkas",
-          "dokumen",
-          "syarat",
-          "ipk",
-          "toefl"
+          "acc",
+          "setujui",
+          "validasi",
+          "nunggu",
+          "disetujui"
         ],
-        "jawaban": "Syarat dan berkas wisuda meliputi: lulus seluruh SKS dengan IPK minimal 2,00, berita acara yudisium, surat keterangan bebas pustaka, sertifikat kemampuan bahasa Inggris (TOEFL), pas foto resmi, dan bukti pelunasan UKT."
+        "jawaban": "Jika KRS belum di-ACC, silakan hubungi Dosen PA secara sopan untuk meminta validasi. Apabila Dosen PA berhalangan hingga mendekati tenggat, segera hubungi admin prodi."
+      },
+      {
+        "kata_kunci": [
+          "ubah",
+          "revisi",
+          "ganti",
+          "batal",
+          "tambah",
+          "hapus",
+          "drop"
+        ],
+        "jawaban": "Perubahan mata kuliah setelah KRS disetujui hanya dapat dilakukan pada masa Batal/Tambah (revisi KRS) dengan meminta Dosen PA membuka kunci validasi terlebih dahulu."
+      },
+      {
+        "kata_kunci": [
+          "error",
+          "gagal",
+          "tidak bisa",
+          "kendala",
+          "bug",
+          "penuh",
+          "kuota habis"
+        ],
+        "jawaban": "Jika terjadi error saat menyimpan KRS, pastikan tidak ada jadwal bentrok, SKS tidak melebihi batas IPS, kuota kelas masih tersedia, serta status registrasi/UKT sudah aktif. Bila masih terkendala, lapor ke admin prodi."
+      },
+      {
+        "kata_kunci": [
+          "maksimal",
+          "batas sks",
+          "kuota sks",
+          "berapa sks",
+          "ips"
+        ],
+        "jawaban": "Jumlah maksimal SKS yang dapat diambil ditentukan oleh Indeks Prestasi Semester (IPS) sebelumnya sesuai peraturan akademik UNP (umumnya hingga maksimal 24 SKS)."
+      },
+      {
+        "kata_kunci": [
+          "cetak",
+          "print",
+          "unduh",
+          "download"
+        ],
+        "jawaban": "Kartu Rencana Studi (KRS) yang sudah divalidasi Dosen PA dapat diunduh dan dicetak mandiri melalui menu KRS pada Portal Akademik."
       },
       {
         "kata_kunci": [
           "kapan",
-          "jadwal",
           "periode",
           "dibuka",
-          "berikutnya"
+          "tanggal",
+          "tenggat",
+          "batas akhir"
         ],
-        "jawaban": "UNP menyelenggarakan wisuda dalam beberapa periode setiap tahun (umumnya Maret, Juni, September, dan Desember). Tanggal pasti pembukaan kuota diumumkan di wisuda.unp.ac.id."
+        "jawaban": "Periode pengisian dan revisi KRS mengikuti jadwal resmi pada Kalender Akademik UNP yang tertera di Portal Akademik."
+      },
+      {
+        "kata_kunci": [
+          "prasyarat",
+          "semester atas",
+          "tukar kelas",
+          "belum bayar ukt",
+          "denda",
+          "telat",
+          "hilang",
+          "tidak muncul",
+          "cetak",
+          "ditutup"
+        ],
+        "jawaban": "Pastikan status pembayaran UKT sudah terverifikasi, mata kuliah prasyarat telah lulus, dan tidak melebihi batas SKS sesuai IPS. Jika mata kuliah tidak muncul, KRS hilang setelah logout, atau terjadi kendala teknis/error server, simpan tangkapan layar bukti error dan segera lapor ke admin prodi sebelum penutupan KRS."
       }
     ],
-    "sumber": "https://wisuda.unp.ac.id",
-    "diperbarui": "2026-12-06",
+    "sumber": "https://portal.unp.ac.id",
+    "diperbarui": "2026-12-19",
     "sensitif": false
   },
   "magang_pkl": {
@@ -500,7 +740,26 @@
       "alur pendaftaran praktek kerja lapangan",
       "minimal sks untuk mengambil mata kuliah pkl",
       "format laporan magang industri informatika",
-      "cara urus surat izin magang ke instansi"
+      "cara urus surat izin magang ke instansi",
+      "siapa dosen pembimbing lapangan untuk pkl",
+      "lama waktu dan durasi pelaksanaan praktik kerja lapangan",
+      "daftar perusahaan atau instansi mitra kerja sama magang prodi",
+      "perbedaan program magang merdeka mbkm dengan pkl reguler",
+      "izin melaksanakan magang di luar daerah atau secara daring remote",
+      "mekanisme pengakuan dan konversi jam magang ke bobot sks",
+      "siapa yang memberi penilaian akhir kegiatan praktik kerja lapangan",
+      "kapan nilai akhir mata kuliah magang pkl diinput ke portal",
+      "prosedur penentuan dan penetapan dosen pembimbing pkl",
+      "apakah diperbolehkan mengambil mata kuliah sembari magang",
+      "pedoman dan contoh sistematika penulisan laporan akhir pkl",
+      "pengurusan berkas surat aktif khusus persyaratan melamar magang",
+      "syarat nilai minimum transkrip dan jumlah sks sebelum daftar pkl",
+      "internship registration guide and recommendation letter",
+      "requirements and duration for industrial fieldwork placement",
+      "info daftar magng msib atau mbkm prodi",
+      "cara dapat pembimbing dan jadwal pembekalan pkl",
+      "cara mendaftar dan persyaratan program magang mahasiswa",
+      "surat pengantar aktif untuk keperluan lamaran magang industri"
     ],
     "respons": [
       "Pengajuan surat pengantar magang/PKL dan pedoman pelaksanaannya diproses melalui administrasi prodi sesuai ketentuan kurikulum S1 Informatika.",
@@ -510,87 +769,155 @@
       {
         "kata_kunci": [
           "syarat",
-          "minimal"
+          "minimal",
+          "magng"
         ],
-        "jawaban": "Syarat mengikuti PKL/Magang: berstatus mahasiswa aktif, telah lulus minimal 90–100 SKS (tanpa nilai E pada mata kuliah prasyarat), dan telah menginput mata kuliah PKL di KRS."
+        "jawaban": "Syarat mengikuti PKL/Magang: berstatus mahasiswa aktif, memenuhi jumlah minimal SKS lulus sesuai pedoman prodi, dan telah menginput mata kuliah PKL di KRS."
       },
       {
         "kata_kunci": [
           "sendiri",
           "pilihan",
           "perusahaan",
-          "tempat"
+          "tempat",
+          "instansi"
         ],
-        "jawaban": "Mahasiswa diperbolehkan mencari dan memilih perusahaan/instansi magang sendiri selama bidang pekerjaannya relevan dengan kompetensi Informatika dan disetujui oleh koordinator PKL."
+        "jawaban": "Mahasiswa umumnya diperbolehkan mencari dan mengusulkan instansi magang sendiri selama bidang pekerjaannya relevan dengan kompetensi Informatika dan disetujui koordinator PKL."
       },
       {
         "kata_kunci": [
           "laporan",
           "dikumpul",
-          "kumpul"
+          "kumpul",
+          "penilaian"
         ],
-        "jawaban": "Laporan akhir PKL yang telah disahkan oleh pembimbing lapangan dan dosen pembimbing dikumpulkan kepada koordinator PKL/admin prodi sebagai syarat penilaian."
+        "jawaban": "Laporan akhir PKL yang telah disahkan pembimbing lapangan dan dosen pembimbing dikumpulkan kepada koordinator PKL/admin prodi sebagai syarat penilaian."
+      },
+      {
+        "kata_kunci": [
+          "mbkm",
+          "konversi",
+          "msib"
+        ],
+        "jawaban": "Untuk konversi SKS program magang merdeka/MBKM atau MSIB, konsultasikan dokumen penerimaan dan silabus kegiatan kepada Kaprodi/koordinator MBKM sebelum pelaksanaan."
+      },
+      {
+        "kata_kunci": [
+          "pembimbing"
+        ],
+        "jawaban": "Dosen pembimbing PKL ditetapkan oleh koordinator PKL/Kaprodi sesuai ketersediaan dan bidang keahlian."
       },
       {
         "kata_kunci": [
           "daftar",
           "cara",
-          "surat pengantar"
+          "surat pengantar",
+          "surat izin"
         ],
         "jawaban": "Untuk mendaftar PKL, ajukan formulir permohonan surat pengantar ke admin prodi dengan mencantumkan nama instansi tujuan, alamat, dan periode pelaksanaan magang."
+      },
+      {
+        "kata_kunci": [
+          "durasi",
+          "bulan",
+          "berapa lama",
+          "mitra",
+          "mbkm",
+          "luar kota",
+          "remote",
+          "konversi",
+          "nilai pkl",
+          "sambil ambil kuliah",
+          "pembimbing"
+        ],
+        "jawaban": "Ketentuan durasi, daftar instansi mitra, konversi SKS MBKM, pelaksanaan jarak jauh/luar kota, boleh tidaknya sambil mengambil kuliah reguler, serta penentuan pembimbing dan waktu rilis nilai PKL mengikuti pedoman PKL S1 Informatika. Hubungi koordinator PKL atau admin prodi untuk verifikasi aturan periode berjalan."
       }
     ],
     "sumber": "https://informatika.ft.unp.ac.id",
-    "diperbarui": "2026-12-06",
+    "diperbarui": "2026-12-19",
     "sensitif": false
   },
-  "surat_aktif_kuliah": {
+  "perpustakaan": {
     "contoh": [
-      "prosedur pembuatan surat aktif kuliah",
-      "estimasi waktu penerbitan surat aktif kuliah",
-      "pengajuan surat aktif kuliah secara daring",
-      "surat keterangan mahasiswa aktif untuk bpjs",
-      "surat aktif kuliah keperluan tunjangan gaji orang tua",
-      "syarat cetak surat keterangan masih kuliah",
-      "layanan persuratan mahasiswa online unp",
-      "cara unduh surat aktif kuliah yang sudah jadi",
-      "minta surat keterangan aktif semester ini"
+      "syarat dan cara pinjam buku di perpustakaan unp",
+      "cara mengurus surat bebas pustaka untuk wisuda",
+      "jam layanan operasional perpustakaan pusat unp",
+      "akses jurnal internasional dan e-book kampus",
+      "cara upload mandiri skripsi ke repository unp",
+      "prosedur perpanjang masa peminjaman buku",
+      "berapa denda jika telat mengembalikan buku perpus",
+      "cara buat kartu anggota perpustakaan mahasiswa",
+      "fasilitas ruang baca dan diskusi di perpustakaan",
+      "buku hilang di perpustakaan cara gantinya gimana",
+      "cara cek ketersediaan koleksi buku lewat katalog perpustakaan",
+      "syarat pengesahan bebas pustaka sebagai berkas kelulusan",
+      "mengunggah naskah tugas akhir ke repositori digital universitas",
+      "meminjam koleksi referensi akademik dan ebook dengan akun kampus",
+      "sanksi keterlambatan pengembalian pinjaman buku perpustakaan",
+      "library book borrowing rules and operating hours",
+      "thesis repository submission and library clearance guide",
+      "akses basis data jurnal ilmiah berlangganan kampus",
+      "jam buka ruang baca perpus pada hari kerja",
+      "prosedur penggantian koleksi buku perpus yang rusak"
     ],
     "respons": [
-      "Permohonan Surat Keterangan Aktif Kuliah diajukan secara daring melalui sistem layanan persuratan mahasiswa UNP (SILAYAN / Portal Akademik).",
-      "Pastikan status registrasi dan pembayaran UKT semester berjalan sudah aktif sebelum mengajukan surat keterangan masih kuliah."
+      "Layanan peminjaman buku, akses e-journal/repository, dan pengurusan bebas pustaka dikelola oleh UPT Perpustakaan UNP. Cek informasi lengkap dan jam layanan terkini melalui laman resmi Perpustakaan UNP.",
+      "Silakan kunjungi portal resmi Perpustakaan UNP atau datang langsung ke gedung perpustakaan pada jam kerja untuk aktivasi layanan, peminjaman, maupun pengesahan bebas pustaka."
     ],
     "sub_respons": [
       {
         "kata_kunci": [
-          "berapa hari",
-          "lama",
-          "estimasi",
-          "kapan jadi"
+          "bebas pustaka"
         ],
-        "jawaban": "Proses penerbitan dan penandatanganan elektronik (TTE) Surat Keterangan Aktif Kuliah umumnya memakan waktu 1 hingga 3 hari kerja setelah berkas diverifikasi."
+        "jawaban": "Surat keterangan bebas pustaka diajukan setelah seluruh pinjaman buku dikembalikan dan kewajiban administrasi diselesaikan, serta persyaratan unggah karya ilmiah/repository terpenuhi sesuai panduan Perpustakaan UNP."
       },
       {
         "kata_kunci": [
-          "online",
-          "daring",
-          "portal",
-          "silayan"
+          "repository",
+          "upload skripsi",
+          "unggah skripsi",
+          "file skripsi",
+          "karya ilmiah"
         ],
-        "jawaban": "Ya, surat aktif kuliah dapat diajukan 100% secara online melalui portal layanan akademik/SILAYAN FT UNP dan hasilnya dapat langsung diunduh dalam format PDF bertanda tangan elektronik."
+        "jawaban": "Petunjuk format file dan alur unggah mandiri tugas akhir/skripsi ke repository UNP dapat diakses pada laman resmi Perpustakaan UNP."
       },
       {
         "kata_kunci": [
-          "bpjs",
-          "tunjangan",
-          "beasiswa",
-          "orang tua"
+          "jurnal",
+          "e-journal",
+          "e-book",
+          "ebook",
+          "referensi",
+          "database"
         ],
-        "jawaban": "Untuk keperluan BPJS, tunjangan orang tua, atau beasiswa, pilih jenis keperluan yang sesuai pada formulir pengajuan online dan lampirkan bukti pembayaran UKT semester terakhir."
+        "jawaban": "Mahasiswa aktif dapat memanfaatkan akses e-journal dan sumber referensi digital yang dilanggan kampus melalui laman resmi Perpustakaan UNP (biasanya memerlukan jaringan kampus atau akun resmi)."
+      },
+      {
+        "kata_kunci": [
+          "pinjam",
+          "meminjam",
+          "perpanjang",
+          "diperpanjang",
+          "denda",
+          "telat",
+          "terlambat",
+          "hilang",
+          "kartu"
+        ],
+        "jawaban": "Ketentuan jumlah buku pinjaman, durasi peminjaman, perpanjangan, sanksi keterlambatan, dan penggantian buku hilang mengikuti tata tertib resmi UPT Perpustakaan UNP."
+      },
+      {
+        "kata_kunci": [
+          "jam",
+          "buka",
+          "operasional",
+          "tutup"
+        ],
+        "jawaban": "Jam layanan perpustakaan mengikuti jadwal operasional resmi UPT Perpustakaan UNP dan dapat berubah pada masa libur semester atau hari libur nasional."
       }
     ],
-    "sumber": "https://portal.unp.ac.id",
-    "diperbarui": "2026-12-06",
+    "sumber": "ISI_TAUTAN_RESMI_PERPUSTAKAAN_UNP",
+    "diperbarui": "2026-12-19",
     "sensitif": false
   },
   "perwalian": {
@@ -603,7 +930,22 @@
       "dosen pa sulit dihubungi solusinya apa",
       "agenda bimbingan dengan dosen pembimbing akademik",
       "info jadwal perwalian prodi informatika",
-      "prosedur perwalian awal semester"
+      "prosedur perwalian awal semester",
+      "apakah bisa pindah atau ganti dosen pa",
+      "sesi bimbingan akademik dilakukan berkelompok atau perorangan",
+      "perwalian jarak jauh menggunakan aplikasi meeting atau zoom",
+      "topik evaluasi studi apa saja yang dibahas bersama dosen wali",
+      "konsekuensi dan sanksi bila tidak menghadiri jadwal perwalian",
+      "pengganti dosen penasehat akademik jika sedang cuti atau pensiun",
+      "bisa mengisi rencana studi walau terlewat sesi bimbingan wali",
+      "cara mendapatkan paraf atau tanda tangan pengesahan dosen wali",
+      "peran dosen pembimbing akademik dalam mengatasi masalah kuliah",
+      "apa fungsi dan manfaat sesi perwalian tiap awal semester",
+      "konsultasi studi dengan pembimbing akademik susah dibalas",
+      "academic advising schedule and meeting procedure",
+      "how to find or change my assigned academic advisor",
+      "langkah minta validasi bimbingan krs ke dosen wali",
+      "tata cara menjadwalkan pertemuan konsultasi dosen pa"
     ],
     "respons": [
       "Perwalian akademik dilaksanakan bersama Dosen Penasehat Akademik (PA) minimal pada awal semester (saat pengisian KRS) dan akhir semester.",
@@ -614,7 +956,9 @@
         "kata_kunci": [
           "siapa",
           "nama dosen",
-          "cek dosen"
+          "cek dosen",
+          "kontak dosen",
+          "dimana cek"
         ],
         "jawaban": "Nama Dosen Penasehat Akademik (PA) kamu dapat dilihat langsung pada menu Profil / Data Mahasiswa setelah login ke Portal Akademik UNP."
       },
@@ -626,7 +970,7 @@
           "daring",
           "luring"
         ],
-        "jawaban": "Pelaksanaan perwalian (luring tatap muka atau daring) menyesuaikan kesepakatan jadwal dengan masing-masing Dosen PA selama masa perwalian di kalender akademik."
+        "jawaban": "Pelaksanaan perwalian (luring tatap muka atau daring) menyesuaikan kesepakatan jadwal dengan masing-masing Dosen PA selama masa perwalian."
       },
       {
         "kata_kunci": [
@@ -634,11 +978,126 @@
           "wakil",
           "teman"
         ],
-        "jawaban": "Perwalian akademik bersifat personal karena menyangkut evaluasi hasil studi dan rencana KRS mahasiswa, sehingga tidak dapat diwakilkan oleh teman kecuali dalam kondisi darurat atas izin Dosen PA."
+        "jawaban": "Perwalian akademik bersifat personal karena menyangkut evaluasi hasil studi dan rencana KRS mahasiswa, sehingga tidak dapat diwakilkan kecuali ada izin khusus dari Dosen PA."
+      },
+      {
+        "kata_kunci": [
+          "ganti",
+          "pindah",
+          "sulit dihubungi",
+          "susah banget dihubungi",
+          "tidak merespon"
+        ],
+        "jawaban": "Apabila Dosen PA berhalangan atau sulit dihubungi dalam waktu lama, atau jika ingin mengajukan pergantian PA karena alasan tertentu, silakan laporkan ke Ketua/admin program studi."
+      },
+      {
+        "kata_kunci": [
+          "kelompok",
+          "individu",
+          "zoom",
+          "lupa",
+          "sanksi",
+          "absen",
+          "ganti",
+          "pensiun",
+          "cuti",
+          "tanda tangan",
+          "apa sih",
+          "dibahas"
+        ],
+        "jawaban": "Jika kamu lupa jadwal perwalian, mengalami kendala dosen PA (cuti, pensiun, atau sulit dihubungi), atau ingin mengajukan penggantian dosen PA/tanda tangan pengesahan, segera koordinasikan dengan admin prodi atau Kaprodi agar proses KRS tidak terhambat."
       }
     ],
     "sumber": "https://portal.unp.ac.id",
-    "diperbarui": "2026-12-06",
+    "diperbarui": "2026-12-19",
+    "sensitif": false
+  },
+  "remedial_semester_pendek": {
+    "contoh": [
+      "kapan pendaftaran semester antara atau sp dibuka",
+      "cara mengajukan perbaikan nilai mata kuliah",
+      "nilai saya dapat d apakah wajib mengulang matkul",
+      "syarat mengikuti ujian remedial akhir semester",
+      "komplain nilai di portal tidak sesuai hasil ujian",
+      "batas sks yang boleh diambil saat semester pendek",
+      "prosedur sanggah nilai ke dosen pengampu",
+      "apakah kelas semester antara diadakan online atau luring",
+      "ketentuan memperbaiki nilai c pada kurikulum",
+      "info remidial dan kuliah ulang prodi informatika",
+      "jadwal pelaksanaan ujian remedial untuk perbaikan mata kuliah",
+      "apakah nilai mata kuliah yang sudah dikunci masih dapat dikoreksi",
+      "mekanisme mengulang mata kuliah tidak lulus di semester antara",
+      "kebijakan nilai minimal lulus agar tidak perlu remedial",
+      "pengajuan keberatan kesalahan input nilai kepada dosen pengampu",
+      "remedial exam schedule and grade improvement policy",
+      "short semester course registration and credit limit",
+      "aturan perbaikan nilai jelek di kartu hasil studi",
+      "daftar matkul yang dibuka pada program semester pendek",
+      "cara mendaftar kelas pengulangan atau remedial fakultas"
+    ],
+    "respons": [
+      "Informasi pelaksanaan semester antara (semester pendek) serta mekanisme perbaikan nilai diumumkan secara resmi oleh fakultas/prodi menjelang libur semester.",
+      "Untuk keberatan atau dugaan kekeliruan input nilai, segera lakukan konfirmasi langsung kepada dosen pengampu mata kuliah dalam masa sanggah nilai yang berlaku."
+    ],
+    "sub_respons": [
+      {
+        "kata_kunci": [
+          "semester pendek",
+          "semester antara",
+          "sp"
+        ],
+        "jawaban": "Jadwal, syarat, daftar mata kuliah yang dibuka, serta batas SKS semester antara/pendek diumumkan oleh prodi/fakultas menjelang akhir semester reguler."
+      },
+      {
+        "kata_kunci": [
+          "salah input",
+          "tidak sesuai",
+          "sanggah",
+          "komplain",
+          "koreksi",
+          "dikunci"
+        ],
+        "jawaban": "Jika terdapat nilai yang diduga salah input, segera hubungi dosen pengampu mata kuliah terkait selama masa sanggah nilai masih dibuka. Jika nilai sudah dikunci akademik, tanyakan prosedur koreksi nilai ke admin prodi/fakultas."
+      },
+      {
+        "kata_kunci": [
+          "remedial",
+          "remidial",
+          "perbaikan",
+          "memperbaiki",
+          "mengulang",
+          "ulang matkul"
+        ],
+        "jawaban": "Kesempatan ujian remedial atau perbaikan nilai bergantung pada kebijakan dosen pengampu dan kurikulum prodi; untuk mata kuliah yang tidak lulus atau perlu diperbaiki, kamu dapat mengambilnya kembali pada semester berikutnya saat mata kuliah ditawarkan."
+      }
+    ],
+    "sumber": "https://portal.unp.ac.id",
+    "diperbarui": "2026-12-19",
+    "sensitif": false
+  },
+  "salam": {
+    "contoh": [
+      "halo selamat pagi ya",
+      "hai apa kabar hari ini",
+      "selamat pagi kak",
+      "selamat siang semuanya",
+      "selamat sore salam kenal",
+      "selamat malam",
+      "assalamualaikum warahmatullahi wabarakatuh",
+      "permisi kak",
+      "halo chatbot akademik",
+      "pagi mau nanya dong",
+      "hi assistant",
+      "hello good morning",
+      "salam sejahtera",
+      "permisi saya mau bertanya"
+    ],
+    "respons": [
+      "Halo! Saya asisten virtual (chatbot) Layanan Akademik Prodi S1 Informatika FT UNP. Ada informasi akademik yang bisa saya bantu?",
+      "Hai! Silakan tanyakan seputar jadwal kuliah, KRS, UKT, portal akademik, e-learning, perwalian, PKL, skripsi, wisuda, atau persuratan."
+    ],
+    "sumber": "-",
+    "diperbarui": "-",
     "sensitif": false
   },
   "sensitif": {
@@ -651,7 +1110,44 @@
       "kendala ekonomi mendadak terancam putus kuliah",
       "kontak satgas ppks universitas negeri padang",
       "mengalami depresi dan tekanan mental akademik",
-      "permohonan bantuan darurat mahasiswa"
+      "permohonan bantuan darurat mahasiswa",
+      "saya merasa terancam intimidasi di lingkungan kampus",
+      "pikiran putus asa ingin menyerah atau menyakiti diri",
+      "khawatir teman dekat memiliki niat bunuh diri",
+      "tekanan emosional berat hingga muncul serangan panik saat ujian",
+      "butuh bantuan karena masalah kecanduan judi dan beban utang pinjol",
+      "mengalami kesulitan finansial ekstrem bahkan untuk kebutuhan makan",
+      "kehamilan saat masa studi dan konsultasi kelanjutan kuliah",
+      "anggota keluarga inti sakit parah atau berduka meninggal dunia",
+      "menjalani pengobatan penyakit berat atau dirawat inap rumah sakit",
+      "pelaporan dugaan pungutan liar atau dosen meminta imbalan nilai",
+      "aduan kekerasan seksual secara rahasia dan anonim ke kampus",
+      "menghadapi ancaman pemerasan atau penguntitan oleh sesama mahasiswa",
+      "penyebaran foto pribadi tanpa persetujuan di media sosial kampus",
+      "mengalami kekerasan dalam rumah tangga yang mengganggu kuliah",
+      "tindakan perundungan cyberbullying atau fitnah di grup mahasiswa",
+      "perlakuan diskriminasi berdasarkan suku atau agama di kampus",
+      "terancam kehilangan tempat tinggal atau diusir mendadak dari tempat tinggal",
+      "merasa tertekan berat akibat dosen pembimbing tidak merespons",
+      "keberatan dan pendampingan atas tuduhan plagiat atau menyontek",
+      "need urgent mental health support and crisis counseling",
+      "reporting harassment bullying or academic misconduct safely",
+      "krisis ekonomi keluarga setelah kehilangan sumber penghasilan",
+      "trauma dan rasa takut datang ke kampus akibat intimidasi senior",
+      "aku merasa putus asa dan lelah hidup",
+      "takut menghadapi hari karena tertekan berat",
+      "teman dekat saya curhat ingin melukai dirinya sendiri",
+      "diganggu terus menerus dan dikuntit orang di sekitar kampus",
+      "dosen meminta bayaran imbalan agar meluluskan mata kuliah",
+      "mengalami pelecehan verbal maupun fisik dari tenaga pendidik",
+      "ditimpa musibah keluarga dan tidak fokus mengikuti perkuliahan",
+      "kondisi kehamilan selama studi perlu penyesuaian jadwal",
+      "kecanduan permainan judi merusak fokus kuliah dan keuangan",
+      "sering merasa sesak cemas panik setiap hendak ujian",
+      "diperlakukan buruk dan diabaikan lingkungan pertemanan kelas",
+      "dituduh melakukan kecurangan akademik padahal tidak bersalah",
+      "kesulitan membayar kebutuhan hidup harian dan menunggak ukt",
+      "mengalami trauma akibat penganiayaan di rumah tangga"
     ],
     "respons": [
       "Terima kasih telah menyampaikan hal ini. Karena topik ini menyangkut kondisi pribadi yang sensitif, percakapan ini akan diteruskan agar kamu mendapatkan pendampingan langsung dari admin prodi, Dosen PA, atau unit layanan resmi UNP.",
@@ -660,13 +1156,71 @@
     "sub_respons": [
       {
         "kata_kunci": [
+          "bunuh diri",
+          "mengakhiri hidup",
+          "menyakiti diri",
+          "tidak ada gunanya hidup",
+          "nggak kuat lagi",
+          "mau menyerah",
+          "self harm"
+        ],
+        "jawaban": "Kamu sangat berharga dan tidak harus menghadapinya sendirian. Jika kamu atau temanmu sedang dalam bahaya atau memikirkan untuk menyakiti diri sendiri, segera hubungi orang tepercaya (keluarga atau teman dekat), kunjungi fasilitas kesehatan/IGD terdekat, atau hubungi layanan darurat medis setempat. Kamu juga dapat segera menjangkau unit konseling resmi UNP, Dosen PA, atau pimpinan prodi untuk pendampingan langsung."
+      },
+      {
+        "kata_kunci": [
+          "minta uang",
+          "pungli",
+          "diperas",
+          "pemerasan",
+          "ancaman",
+          "stalking",
+          "foto",
+          "tanpa izin",
+          "kdrt",
+          "kekerasan di rumah",
+          "diskriminasi",
+          "fitnah",
+          "dituduh mencontek",
+          "plagiat"
+        ],
+        "jawaban": "Laporan terkait ancaman, pemerasan, pungutan liar, penyebaran data/foto pribadi tanpa izin, kekerasan, diskriminasi, fitnah, maupun sengketa etik akademik akan ditangani secara rahasia. Segera simpan bukti yang relevan dan sampaikan melalui kanal pengaduan resmi pimpinan prodi/fakultas atau Satgas resmi UNP (seperti Satgas PPKS untuk kasus kekerasan/pelecehan)."
+      },
+      {
+        "kata_kunci": [
+          "judi",
+          "pinjol",
+          "utang",
+          "makan",
+          "diusir",
+          "kos",
+          "tempat tinggal",
+          "krisis"
+        ],
+        "jawaban": "Situasi finansial dan beban utang memang sangat berat. Untuk menjaga privasi dan mendapatkan arahan bantuan darurat mahasiswa atau layanan konseling, silakan hubungi langsung Dosen PA, admin prodi, atau bagian Kemahasiswaan UNP."
+      },
+      {
+        "kata_kunci": [
+          "hamil",
+          "kanker",
+          "sakit keras",
+          "rawat inap",
+          "kecelakaan",
+          "ayah saya sakit",
+          "panic attack"
+        ],
+        "jawaban": "Utamakan kesehatan dan keselamatanmu atau keluargamu terlebih dahulu. Untuk pengaturan izin studi panjang, keringanan akademik, atau prosedur cuti karena alasan kesehatan/kehamilan/keluarga, silakan hubungi langsung Dosen PA, Kaprodi, atau admin prodi dengan menjaga kerahasiaan kondisimu."
+      },
+      {
+        "kata_kunci": [
           "phk",
           "sanggup bayar",
           "ekonomi",
-          "biaya",
-          "ukt"
+          "putus kuliah",
+          "musibah",
+          "meninggal",
+          "kesulitan biaya"
         ],
-        "jawaban": "Kami turut prihatin atas kondisi keluargamu. Silakan segera temui Dosen PA atau admin prodi dengan membawa surat keterangan PHK/kondisi ekonomi agar dapat dibantu pengajuan keringanan UKT atau rekomendasi bantuan pendidikan."
+        "jawaban": "Kami turut prihatin atas kondisi keluargamu. Silakan segera temui Dosen PA atau admin prodi dengan membawa dokumen pendukung kondisi ekonomi agar dapat dibantu informasi pengajuan keringanan UKT atau rekomendasi bantuan pendidikan."
       },
       {
         "kata_kunci": [
@@ -675,9 +1229,11 @@
           "mental",
           "kuat kuliah",
           "cerita",
-          "konseling"
+          "konseling",
+          "cemas",
+          "kecemasan"
         ],
-        "jawaban": "Kamu tidak sendirian. Silakan bercerita dengan Dosen PA atau manfaatkan layanan konseling mahasiswa di UPT Layanan Bimbingan dan Konseling UNP agar mendapatkan dukungan profesional."
+        "jawaban": "Kamu tidak sendirian. Silakan bercerita dengan Dosen PA atau hubungi layanan bimbingan dan konseling mahasiswa UNP agar mendapatkan dukungan profesional."
       },
       {
         "kata_kunci": [
@@ -685,55 +1241,258 @@
           "kekerasan",
           "korban",
           "ppks",
-          "lapor"
+          "intimidasi",
+          "diintimidasi",
+          "bully",
+          "dibully",
+          "perundungan"
         ],
-        "jawaban": "Keamanan dan perlindunganmu adalah prioritas. Silakan segera laporkan kejadian tersebut melalui kanal resmi Satgas PPKS UNP atau hubungi pimpinan prodi/fakultas dengan jaminan kerahasiaan penuh."
+        "jawaban": "Keamanan dan perlindunganmu adalah prioritas. Silakan segera laporkan kejadian tersebut melalui kanal resmi Satgas PPKS UNP atau hubungi pimpinan prodi/fakultas dengan jaminan kerahasiaan."
       },
       {
         "kata_kunci": [
           "sakit",
           "rawat inap",
-          "izin",
-          "opname"
+          "dirawat inap",
+          "opname",
+          "kecelakaan"
         ],
-        "jawaban": "Semoga lekas pulih. Silakan kirimkan surat keterangan dokter/rumah sakit kepada admin prodi dan Dosen PA agar dapat diproses izin sakit atau opsi cuti akademik jika diperlukan."
+        "jawaban": "Semoga lekas pulih. Silakan kirimkan surat keterangan dokter/rumah sakit kepada admin prodi dan Dosen PA agar dapat dibantu proses izin kuliah atau opsi cuti akademik jika diperlukan."
       }
     ],
     "sumber": "https://informatika.ft.unp.ac.id",
-    "diperbarui": "2026-12-06",
+    "diperbarui": "2026-12-19",
     "sensitif": true
   },
-  "salam": {
+  "skripsi": {
     "contoh": [
-      "halo min",
-      "selamat pagi kak",
-      "assalamualaikum warahmatullahi wabarakatuh",
-      "hai admin prodi",
-      "selamat siang",
-      "selamat sore kak",
-      "selamat malam",
-      "permisi mau tanya",
-      "halo chatbot"
+      "ketentuan daftar seminar proposal tugas akhir",
+      "alur pendaftaran sidang munaqasyah skripsi",
+      "mekanisme pembagian dosen pembimbing skripsi",
+      "syarat minimal sks untuk mengajukan judul skripsi",
+      "prosedur perubahan judul setelah sempro",
+      "template format penulisan skripsi informatika",
+      "berkas persyaratan ujian akhir skripsi",
+      "syarat maju sempro apa aja",
+      "info pengajuan tugas akhir prodi",
+      "batas revisi laporan skripsi setelah sidang",
+      "tahapan pengajuan topik dan usulan judul tugas akhir",
+      "bisa mengganti dosen pembimbing tugas akhir di tengah penyusunan",
+      "ambang batas maksimal uji plagiasi turnitin untuk naskah skripsi",
+      "jumlah minimal sesi bimbingan sebelum mendaftar ujian akhir",
+      "jadwal pelaksanaan seminar hasil penelitian tugas akhir",
+      "perbedaan tahapan seminar proposal dengan sidang akhir skripsi",
+      "ketentuan penggunaan data primer atau data sekunder dalam penelitian",
+      "apakah pengerjaan tugas akhir skripsi wajib individu atau kelompok",
+      "unduh pedoman tata tulis dan templat lembar pengesahan tugas akhir",
+      "solusi saat pembimbing tugas akhir sulit dijumpai untuk bimbingan",
+      "batas waktu penyelesaian revisi naskah pasca ujian munaqasyah",
+      "maksimal masa pengerjaan tugas akhir dari pengajuan judul",
+      "jadwal pendaftaran ujian tugas akhir dan seminar proposal",
+      "thesis proposal submission guidelines and requirements",
+      "plagiarism check limit and final defense procedures",
+      "berkas maju semhas sm sidang akhir apa saja",
+      "syarat pergantian pembimbing tugas akhir tengah semester",
+      "kapan pelaksanaan ujian seminar hasil penelitian mahasiswa"
     ],
     "respons": [
-      "Halo! Saya asisten virtual (chatbot) Layanan Akademik Prodi S1 Informatika FT UNP. Ada informasi akademik yang bisa saya bantu?",
-      "Hai! Silakan tanyakan seputar jadwal kuliah, KRS, UKT, cuti, PKL, skripsi, wisuda, atau persuratan akademik."
+      "Panduan penyusunan tugas akhir, alur pengajuan judul, serta syarat seminar proposal dan sidang skripsi tersedia di laman Prodi S1 Informatika FT UNP.",
+      "Pastikan kamu telah memenuhi syarat minimal SKS lulus dan berkonsultasi dengan koordinator tugas akhir sebelum mendaftar sempro atau sidang."
     ],
-    "sumber": "-",
-    "diperbarui": "-",
+    "sub_respons": [
+      {
+        "kata_kunci": [
+          "proposal",
+          "sempro"
+        ],
+        "jawaban": "Syarat Seminar Proposal (Sempro) mencakup pemenuhan batas minimal SKS lulus (termasuk mata kuliah Metodologi Penelitian), draf proposal yang disetujui dosen pembimbing, dan kelengkapan berkas pendaftaran prodi. Cek angka SKS pasti di pedoman prodi."
+      },
+      {
+        "kata_kunci": [
+          "revisi naskah",
+          "revisi laporan",
+          "setelah sidang"
+        ],
+        "jawaban": "Revisi naskah skripsi pascasidang wajib diselesaikan dan disahkan pembimbing serta penguji sesuai batas waktu yang ditetapkan prodi/fakultas sebelum mendaftar yudisium."
+      },
+      {
+        "kata_kunci": [
+          "sidang",
+          "ujian akhir",
+          "munaqasyah",
+          "skirpsi"
+        ],
+        "jawaban": "Pendaftaran sidang skripsi dilakukan setelah lulus mata kuliah prasyarat, memperoleh persetujuan naskah dari pembimbing, dan mengunggah berkas syarat sidang sesuai pedoman tugas akhir prodi."
+      },
+      {
+        "kata_kunci": [
+          "pembimbing",
+          "dospem",
+          "ditentukan"
+        ],
+        "jawaban": "Dosen pembimbing skripsi ditetapkan oleh Ketua/Koordinator Program Studi berdasarkan kesesuaian bidang keahlian dosen dengan topik penelitian yang diajukan."
+      },
+      {
+        "kata_kunci": [
+          "ganti",
+          "ubah",
+          "revisi judul"
+        ],
+        "jawaban": "Perubahan judul skripsi setelah sempro diperbolehkan atas persetujuan dosen pembimbing selama masih satu lingkup penelitian. Jika topik berubah total, silakan konsultasikan prosedur seminar ulang ke prodi."
+      },
+      {
+        "kata_kunci": [
+          "format",
+          "template",
+          "pedoman",
+          "penulisan"
+        ],
+        "jawaban": "Panduan dan template penulisan skripsi resmi dapat diunduh melalui laman Prodi S1 Informatika FT UNP atau diminta ke koordinator tugas akhir/admin prodi."
+      },
+      {
+        "kata_kunci": [
+          "minimal",
+          "sks",
+          "berapa sks"
+        ],
+        "jawaban": "Syarat minimal SKS lulus dan IPK untuk pengajuan judul skripsi mengikuti pedoman akademik Prodi S1 Informatika FT UNP. Silakan cek panduan resmi prodi."
+      },
+      {
+        "kata_kunci": [
+          "plagiasi",
+          "turnitin",
+          "ganti dosen pembimbing",
+          "berdua",
+          "kelompok",
+          "data primer",
+          "sekunder",
+          "seminar hasil",
+          "semhas",
+          "pengesahan",
+          "template",
+          "berapa kali bimbingan",
+          "batas waktu"
+        ],
+        "jawaban": "Ketentuan teknis tugas akhir (batas uji plagiasi, minimal frekuensi bimbingan, seminar hasil, jenis data, template halaman pengesahan, batas waktu penyusunan, serta pengajuan penggantian pembimbing) mengacu pada buku pedoman skripsi Prodi S1 Informatika FT UNP di informatika.ft.unp.ac.id atau konsultasi langsung ke koordinator tugas akhir."
+      }
+    ],
+    "sumber": "https://informatika.ft.unp.ac.id",
+    "diperbarui": "2026-12-19",
+    "sensitif": false
+  },
+  "surat_aktif_kuliah": {
+    "contoh": [
+      "prosedur pembuatan surat aktif kuliah",
+      "estimasi waktu penerbitan surat aktif kuliah",
+      "pengajuan surat aktif kuliah secara daring",
+      "keperluan bpjs membutuhkan surat keterangan masih aktif kuliah",
+      "surat aktif kuliah keperluan tunjangan gaji orang tua",
+      "syarat cetak surat keterangan masih kuliah",
+      "layanan persuratan mahasiswa online unp",
+      "cara unduh surat aktif kuliah yang sudah jadi",
+      "minta surat keterangan aktif semester ini",
+      "surat pengantar penelitian tugas kuliah ke instansi",
+      "pengiriman dokumen surat aktif kuliah via surel email",
+      "pejabat yang berwenang menandatangani surat keterangan aktif",
+      "permintaan surat keterangan mahasiswa dalam versi bahasa inggris",
+      "surat keterangan aktif untuk pengajuan visa perjalanan luar negeri",
+      "surat keterangan status mahasiswa untuk klaim asuransi dan bank",
+      "persyaratan surat keterangan aktif guna keperluan daftar beasiswa",
+      "prosedur cetak ulang surat aktif kuliah yang tercecer atau hilang",
+      "masa berlaku dan kedaluwarsa surat keterangan sedang kuliah",
+      "apakah ada pungutan biaya pengurusan surat keterangan aktif",
+      "bisakah surat aktif diterbitkan cepat pada hari pengajuan",
+      "pengecekan status penyelesaian permohonan surat aktif di sistem",
+      "pengajuan surat keterangan aktif melalui portal layanan online",
+      "how to obtain an official active student enrollment letter",
+      "enrollment verification letter in english for visa or bank",
+      "sket masih kuliah utk syarat daftar kerja atau magang",
+      "berkas lampiran pengajuan surat keterangan aktif kuliah",
+      "minta surat pengantar izin observasi atau penelitian kuliah"
+    ],
+    "respons": [
+      "Permohonan Surat Keterangan Aktif Kuliah diajukan melalui sistem layanan persuratan mahasiswa UNP / Portal Akademik.",
+      "Pastikan status registrasi dan pembayaran UKT semester berjalan sudah aktif sebelum mengajukan surat keterangan masih kuliah."
+    ],
+    "sub_respons": [
+      {
+        "kata_kunci": [
+          "berapa hari",
+          "lama",
+          "estimasi",
+          "kapan jadi"
+        ],
+        "jawaban": "Waktu penerbitan dan penandatanganan Surat Keterangan Aktif Kuliah bergantung pada proses verifikasi dan antrean layanan akademik (biasanya beberapa hari kerja)."
+      },
+      {
+        "kata_kunci": [
+          "online",
+          "daring",
+          "portal",
+          "silayan",
+          "unduh",
+          "lewat hp",
+          "ditandatangani"
+        ],
+        "jawaban": "Pengajuan surat aktif kuliah dapat dilakukan melalui layanan persuratan daring yang tersedia di portal/sistem layanan fakultas atau universitas, lalu hasilnya diunduh setelah disetujui."
+      },
+      {
+        "kata_kunci": [
+          "bpjs",
+          "tunjangan",
+          "beasiswa",
+          "orang tua",
+          "keperluan",
+          "bukti bayar"
+        ],
+        "jawaban": "Untuk keperluan BPJS, tunjangan orang tua, atau beasiswa, pilih jenis keperluan pada formulir pengajuan dan siapkan bukti status registrasi/pembayaran UKT semester berjalan."
+      },
+      {
+        "kata_kunci": [
+          "penelitian",
+          "observasi",
+          "survey"
+        ],
+        "jawaban": "Surat pengantar penelitian atau observasi ke instansi luar dapat diajukan melalui layanan persuratan prodi/fakultas dengan mencantumkan judul dan lokasi penelitian."
+      },
+      {
+        "kata_kunci": [
+          "bahasa inggris",
+          "visa",
+          "asuransi",
+          "bank",
+          "email",
+          "hilang",
+          "cetak ulang",
+          "masa berlaku",
+          "biaya",
+          "hari yang sama",
+          "kip",
+          "magang"
+        ],
+        "jawaban": "Permohonan Surat Keterangan Aktif Kuliah untuk keperluan visa, bank, asuransi, KIP, magang, maupun versi bahasa Inggris (termasuk cetak ulang jika hilang dan pengecekan masa berlaku/biaya) dapat diajukan melalui layanan persuratan resmi UNP/fakultas. Hubungi admin prodi jika membutuhkan format khusus."
+      }
+    ],
+    "sumber": "https://portal.unp.ac.id",
+    "diperbarui": "2026-12-19",
     "sensitif": false
   },
   "terima_kasih": {
     "contoh": [
       "terima kasih banyak infonya",
-      "makasih ya min",
+      "makasih ya",
       "thanks bantuannya",
       "makasih kak",
       "thank you so much",
       "terima kasih atas jawabannya",
       "oke sip makasih",
-      "thx min",
-      "sangat membantu terima kasih"
+      "thx",
+      "sangat membantu terima kasih",
+      "mantap infonya makasih banyak ya",
+      "terima kasih atas informasinya",
+      "oke jelas makasih ya",
+      "thank you for the information",
+      "makasih banyak sudah membantu"
     ],
     "respons": [
       "Sama-sama, semoga membantu! Jangan ragu bertanya lagi jika ada informasi akademik lain yang dibutuhkan.",
@@ -741,6 +1500,303 @@
     ],
     "sumber": "-",
     "diperbarui": "-",
+    "sensitif": false
+  },
+  "transkrip": {
+    "contoh": [
+      "prosedur pengajuan transkrip nilai akademik",
+      "dimana unduh kartu hasil studi khs",
+      "lama proses legalisir transkrip nilai",
+      "cetak transkrip sementara mandiri di portal",
+      "nilai mata kuliah belum muncul di khs",
+      "syarat legalisir transkrip dan ijazah",
+      "cara melihat riwayat nilai per semester",
+      "minta transkrip nilai resmi ke bagian akademik",
+      "khs semester kemarin tidak bisa dibuka",
+      "cek ipk kumulatif di portal akademik",
+      "permintaan transkrip nilai akademik versi bahasa inggris",
+      "ketentuan perwakilan atau surat kuasa pengambilan transkrip resmi",
+      "batas jumlah lembar legalisir transkrip dalam satu pengajuan",
+      "biaya administrasi cetak transkrip resmi dan legalisir",
+      "durasi waktu penyelesaian pencetakan transkrip nilai",
+      "lokasi loket legalisir ijazah dan legalisir transkrip berbeda",
+      "rumus cara menghitung indeks prestasi kumulatif dari khs",
+      "cara mengajukan keberatan jika ada kekeliruan nilai di khs",
+      "pengajuan cetak transkrip nilai sementara secara daring",
+      "nilai ujian akhir semester belum terinput di portal akademik",
+      "status nilai kosong atau belum terbit di kartu hasil studi",
+      "prosedur pengecekan capaian ipk terkini lewat portal",
+      "requesting official academic transcript and certified copy",
+      "where to download semester grade report and gpa summary",
+      "legalisasi salinan ijazah dan transkrip akademik fakultas",
+      "nilai uas belum tampil di portal harus hubungi siapa",
+      "cek nilai indeks prestasi kumulatif terbaru lewat portal",
+      "cara mengunduh dokumen khs tiap semester",
+      "berapa total raihan ipk semester saya saat ini",
+      "nilai akhir mata kuliah belum tampil di daftar khs",
+      "prosedur pengajuan keberatan jika ada kesalahan angka nilai",
+      "pengajuan perubahan atau perbaikan nilai mata kuliah rendah"
+    ],
+    "respons": [
+      "Kartu Hasil Studi (KHS) dan transkrip nilai sementara dapat diunduh mandiri melalui Portal Akademik pada menu Hasil Studi.",
+      "Untuk transkrip nilai resmi yang disahkan pimpinan serta legalisir, silakan ajukan permohonan melalui layanan akademik fakultas/prodi."
+    ],
+    "sub_respons": [
+      {
+        "kata_kunci": [
+          "legalisir",
+          "pengesahan",
+          "diambil",
+          "stempel",
+          "cap",
+          "trnskrip"
+        ],
+        "jawaban": "Legalisir transkrip nilai dan ijazah diajukan di bagian akademik fakultas/universitas dengan membawa salinan fotokopi dan dokumen asli. Waktu penyelesaian mengikuti antrean layanan akademik."
+      },
+      {
+        "kata_kunci": [
+          "belum keluar",
+          "kosong",
+          "blm keluar",
+          "belum muncul",
+          "tidak muncul"
+        ],
+        "jawaban": "Jika nilai mata kuliah belum keluar di KHS melewati batas akhir penginputan nilai di kalender akademik, segera konfirmasi ke dosen pengampu mata kuliah terkait atau lapor ke admin prodi."
+      },
+      {
+        "kata_kunci": [
+          "khs",
+          "cetak sendiri",
+          "mandiri",
+          "sementara",
+          "ipk",
+          "unduh"
+        ],
+        "jawaban": "KHS, IPK kumulatif, dan transkrip nilai sementara bisa langsung dilihat serta dicetak sendiri melalui Portal Akademik. Untuk transkrip resmi bertanda tangan/stempel, wajib diajukan ke bagian akademik."
+      },
+      {
+        "kata_kunci": [
+          "bahasa inggris",
+          "orang lain",
+          "diwakilkan",
+          "kuasa",
+          "biaya",
+          "berapa lembar",
+          "berapa lama",
+          "hitung ipk",
+          "nilai d",
+          "komplain nilai",
+          "perbaikan nilai"
+        ],
+        "jawaban": "Informasi biaya resmi, batas lembar legalisir, estimasi waktu pencetakan, versi bahasa Inggris, serta syarat surat kuasa bila pengambilan diwakilkan dapat dikonfirmasi di bagian akademik fakultas/prodi. Untuk perhitungan dan riwayat IPK sementara, periksa menu Hasil Studi di Portal Akademik."
+      }
+    ],
+    "sumber": "https://portal.unp.ac.id",
+    "diperbarui": "2026-12-19",
+    "sensitif": false
+  },
+  "ukt": {
+    "contoh": [
+      "prosedur pembayaran ukt mahasiswa",
+      "bayar uang kuliah lewat bank mitra apa",
+      "syarat pengajuan banding atau turun ukt",
+      "permohonan cicilan pembayaran ukt",
+      "sudah bayar ukt tapi belum terverifikasi",
+      "dimana melihat rincian tagihan ukt",
+      "tenggat waktu pelunasan ukt semester ini",
+      "cara byr ukt via mobile banking",
+      "info penundaan pembayaran ukt",
+      "kode billing pembayaran uang kuliah tunggal",
+      "tindak lanjut salah transfer pembayaran ukt ke rekening keliru",
+      "penyebab perubahan atau kenaikan kelompok golongan ukt",
+      "keringanan atau tarif ukt mahasiswa semester akhir tinggal skripsi",
+      "metode bayar uang kuliah pakai mobile banking atau kartu kredit",
+      "penanganan tagihan ukt ganda atau pembayaran terpotong dua kali",
+      "denda keterlambatan pelunasan uang kuliah tunggal lewat tenggat",
+      "prosedur mencetak ulang tanda bukti bayar ukt yang hilang",
+      "nomor virtual account ukt gagal diproses atau tidak aktif",
+      "daftar bank mitra resmi penerima setoran uang kuliah tunggal",
+      "pengajuan penangguhan sementara jadwal bayar ukt ke keuangan",
+      "cara cek besaran nominal tagihan uang kuliah semester berjalan",
+      "status pembayaran ukt belum lunas padahal transaksi berhasil",
+      "kewajiban membayar ukt selama menjalani masa cuti akademik",
+      "tuition fee payment methods banks and virtual account",
+      "applying for tuition reduction waiver or installment plan",
+      "bayar ukt pakai m banking blm terverifikasi di portal",
+      "besaran tarif uang kuliah tunggal per semester mahasiswa",
+      "prosedur pembayaran biaya kuliah dan rincian tagihan"
+    ],
+    "respons": [
+      "Informasi tagihan, kanal pembayaran bank mitra, dan prosedur pengajuan penyesuaian UKT tersedia di laman resmi UKT UNP.",
+      "Silakan cek status tagihan UKT di Portal Akademik. Untuk kendala pembayaran atau pengajuan keringanan, hubungi bagian keuangan atau admin prodi."
+    ],
+    "sub_respons": [
+      {
+        "kata_kunci": [
+          "keringanan",
+          "penurunan",
+          "turun",
+          "banding",
+          "cicil",
+          "tunda",
+          "angsur"
+        ],
+        "jawaban": "Pengajuan keringanan, penurunan golongan, atau cicilan UKT diproses melalui laman resmi ukt.unp.ac.id sesuai jadwal yang dibuka dengan melampirkan dokumen pendukung."
+      },
+      {
+        "kata_kunci": [
+          "belum berubah",
+          "belum masuk",
+          "sudah transfer",
+          "verifikasi",
+          "pending",
+          "dobel",
+          "salah transfer"
+        ],
+        "jawaban": "Jika sudah transfer namun status di portal belum berubah dalam 1x24 jam kerja (atau terjadi kendala transfer), simpan bukti pembayaran dan segera konfirmasi ke bagian keuangan/BAK UNP atau admin prodi."
+      },
+      {
+        "kata_kunci": [
+          "tagihan",
+          "nominal",
+          "cek",
+          "dimana",
+          "di mana",
+          "bank",
+          "virtual account",
+          "kode bayar",
+          "billing"
+        ],
+        "jawaban": "Rincian tagihan dan kode bayar UKT dapat dilihat pada menu Keuangan di Portal Akademik. Pembayaran dilayani melalui kanal bank mitra resmi UNP (cek daftar bank mitra aktif di laman ukt.unp.ac.id)."
+      },
+      {
+        "kata_kunci": [
+          "batas",
+          "tanggal",
+          "kapan",
+          "tenggat",
+          "jadwal"
+        ],
+        "jawaban": "Batas akhir pembayaran UKT ditetapkan sesuai Kalender Akademik UNP sebelum masa pengisian KRS dimulai."
+      },
+      {
+        "kata_kunci": [
+          "kartu kredit",
+          "golongan",
+          "naik",
+          "semester akhir",
+          "tinggal skripsi",
+          "denda",
+          "telat",
+          "bukti",
+          "hilang",
+          "cuti",
+          "va nggak bisa",
+          "virtual account"
+        ],
+        "jawaban": "Ketentuan penyesuaian/banding golongan UKT, keringanan semester akhir, denda keterlambatan, kewajiban saat cuti, kanal bank/kartu kredit resmi, serta pemulihan bukti bayar atau kendala VA dapat dicek di ukt.unp.ac.id atau dikonfirmasi ke bagian keuangan universitas."
+      }
+    ],
+    "sumber": "https://ukt.unp.ac.id",
+    "diperbarui": "2026-12-19",
+    "sensitif": true
+  },
+  "wisuda": {
+    "contoh": [
+      "ketentuan dan periode pendaftaran wisuda universitas",
+      "kelengkapan berkas syarat wisuda unp",
+      "batas minimal ipk kelulusan wisuda",
+      "tanggal agenda pelaksanaan prosesi kelulusan berikutnya",
+      "alur pendaftaran yudisium dan wisuda",
+      "syarat sertifikat toefl untuk daftar wisuda",
+      "cara unggah berkas wisuda di portal",
+      "info pendaftaran wisuda sarjana",
+      "prosedur ambil perlengkapan toga beserta surat undangan",
+      "cara cetak surat keterangan lulus skl sementara",
+      "besaran biaya registrasi pelaksanaan upacara wisuda",
+      "jadwal pengambilan dokumen ijazah asli setelah acara wisuda",
+      "waktu pengumuman daftar peserta yudisium kelulusan fakultas",
+      "apakah lulusan wajib menghadiri prosesi upacara wisuda",
+      "tempat dan gedung lokasi penyelenggaraan upacara wisuda",
+      "kuota jumlah pendamping atau keluarga yang diizinkan hadir wisuda",
+      "ketentuan ukuran dan pakaian untuk pas foto berkas wisuda",
+      "sistem sewa atau pembelian atribut toga dan perlengkapan wisuda",
+      "mekanisme registrasi wisuda secara daring atau luring ke kampus",
+      "konsekuensi terlambat mendaftar periode wisuda dan ikut gelombang depan",
+      "bisa diwakilkan oleh keluarga saat acara wisuda berhalangan",
+      "perbedaan gelombang wisuda semester ganjil dan genap",
+      "total estimasi pengeluaran administrasi tugas akhir hingga wisuda",
+      "persyaratan surat bebas pustaka dan bebas tanggungan sebelum wisuda",
+      "graduation registration deadline requirements and ceremony date",
+      "diploma pickup schedule and graduation gown rental info",
+      "syarat berkas surat bebas pustaka untuk pendaftaran wisuda"
+    ],
+    "respons": [
+      "Pendaftaran wisuda dilakukan secara daring melalui portal wisuda.unp.ac.id setelah mahasiswa dinyatakan lulus ujian skripsi dan menyelesaikan yudisium fakultas.",
+      "Silakan pantau jadwal pembukaan periode wisuda serta syarat kelengkapan berkas di laman wisuda.unp.ac.id."
+    ],
+    "sub_respons": [
+      {
+        "kata_kunci": [
+          "toga",
+          "undangan",
+          "gladi",
+          "kuota"
+        ],
+        "jawaban": "Informasi jadwal pengambilan toga, undangan peserta, gladi bersih, dan kuota tiap periode wisuda diumumkan resmi di laman wisuda.unp.ac.id."
+      },
+      {
+        "kata_kunci": [
+          "skl",
+          "surat keterangan lulus",
+          "ijazah"
+        ],
+        "jawaban": "Setelah lulus sidang dan menyelesaikan yudisium, mahasiswa dapat mengurus Surat Keterangan Lulus (SKL) sementara melalui bagian akademik fakultas sebelum ijazah resmi diterbitkan."
+      },
+      {
+        "kata_kunci": [
+          "berkas",
+          "dokumen",
+          "syarat",
+          "ipk",
+          "toefl",
+          "wisda",
+          "bebas pustaka"
+        ],
+        "jawaban": "Syarat dan berkas wisuda umumnya meliputi kelulusan seluruh SKS dengan IPK memenuhi ketentuan, berita acara yudisium, bebas pustaka, sertifikat kemampuan bahasa Inggris/TOEFL, pas foto resmi, dan bukti bebas tunggakan UKT. Cek rinciannya di wisuda.unp.ac.id."
+      },
+      {
+        "kata_kunci": [
+          "kapan",
+          "jadwal",
+          "periode",
+          "dibuka",
+          "berikutnya"
+        ],
+        "jawaban": "Jadwal pembukaan pendaftaran dan pelaksanaan tiap periode wisuda UNP diumumkan secara resmi melalui portal wisuda.unp.ac.id."
+      },
+      {
+        "kata_kunci": [
+          "biaya",
+          "yudisium",
+          "wajib",
+          "di mana",
+          "lokasi",
+          "keluarga",
+          "berapa orang",
+          "ganjil",
+          "genap",
+          "telat",
+          "diwakilkan",
+          "online",
+          "offline",
+          "foto"
+        ],
+        "jawaban": "Rincian biaya wisuda, jadwal yudisium, lokasi upacara, kuota tamu keluarga, ukuran pas foto, aturan perwakilan/keterlambatan, serta perbedaan gelombang ganjil dan genap diumumkan secara resmi tiap periode di laman wisuda.unp.ac.id."
+      }
+    ],
+    "sumber": "https://wisuda.unp.ac.id",
+    "diperbarui": "2026-12-19",
     "sensitif": false
   }
 }
