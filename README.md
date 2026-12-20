@@ -601,3 +601,8 @@ git push -u origin nama-branch
 ---
 
 Proyek ini dikerjakan sebagai tugas mata kuliah Artificial Intelligence, S1 Informatika UNP, Desember 2026.
+
+## Lampiran
+
+Link Drive Laporan Akhir
+https://drive.google.com/drive/folders/1IjWxxMhd5Lczeamc3AHMsn5FbDb6WpHe?usp=drive_link
