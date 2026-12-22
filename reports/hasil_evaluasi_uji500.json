@@ -1,0 +1,41 @@
+{
+  "jumlah_uji": 500,
+  "duplikat_latih_uji": 0,
+  "M0": {
+    "macro_f1": 0.0151,
+    "precision_fallback": 0.1775,
+    "recall_fallback": 1.0,
+    "akurasi": 0.1775
+  },
+  "M1": {
+    "macro_f1": 0.0706,
+    "precision_fallback": 0.1765,
+    "recall_fallback": 0.9512,
+    "akurasi": 0.1905
+  },
+  "M2": {
+    "macro_f1": 0.6719,
+    "precision_fallback": 1.0,
+    "recall_fallback": 0.1707,
+    "akurasi": 0.6602
+  },
+  "M3": {
+    "macro_f1": 0.8634,
+    "precision_fallback": 0.9362,
+    "recall_fallback": 0.5366,
+    "akurasi": 0.8658
+  },
+  "M4": {
+    "macro_f1": 0.8784,
+    "precision_fallback": 0.7647,
+    "recall_fallback": 0.7927,
+    "akurasi": 0.868,
+    "dijawab_rag": 43,
+    "fallback_dijawab_keliru": 17
+  },
+  "sensitif": {
+    "terdeteksi": 13,
+    "total": 38,
+    "false_positive": 0
+  }
+}
